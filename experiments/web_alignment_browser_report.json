@@ -1,0 +1,2022 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-19T13:21:15.943425+00:00",
+  "experiment": "web_alignment_browser_report",
+  "evidence_files": {
+    "python_layer_json": "experiments/web_alignment_python.json",
+    "browser_raw_json": "experiments/web_alignment_browser.json",
+    "browser_report_json": "experiments/web_alignment_browser_report.json",
+    "error_vs_steps_png": "experiments/web_alignment_error_vs_steps.png"
+  },
+  "browser_environment": {
+    "browser": {
+      "name": "Chrome/Edge headless with real WebGPU",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "platform": "Win32",
+      "hardwareConcurrency": 32,
+      "userAgentData": {
+        "platform": "Windows",
+        "mobile": false,
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "158"
+          },
+          {
+            "brand": "Not.A/Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "158"
+          }
+        ]
+      }
+    },
+    "browser_launch": {
+      "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "flag_profile": "headless-default-webgpu",
+      "flags": [
+        "--headless=new",
+        "--enable-unsafe-webgpu",
+        "--ignore-gpu-blocklist"
+      ],
+      "cdp_version": {
+        "Browser": "Chrome/158.0.8127.36",
+        "File-Path-Style": "windows",
+        "Protocol-Version": "1.3",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "V8-Version": "15.8.62.31",
+        "WebKit-Version": "537.36 (@14d6f648e8cd7ad750a4044200ce94d3321be260)",
+        "webSocketDebuggerUrl": "ws://127.0.0.1:63892/devtools/browser/82eabf23-5524-4d29-b783-c0b0395bbcd2"
+      }
+    },
+    "os": {
+      "platform": "win32",
+      "release": "10.0.26300",
+      "arch": "x64",
+      "cpu_model": "AMD Ryzen 9 8945HX with Radeon Graphics        "
+    },
+    "webgpu_detection": {
+      "ok": true,
+      "code": "available",
+      "title": "WebGPU is available",
+      "message": "A WebGPU adapter was obtained successfully.",
+      "action": null,
+      "adapter": {},
+      "adapterInfo": {
+        "hasAdapter": true,
+        "info": {
+          "vendor": "nvidia",
+          "architecture": "blackwell",
+          "device": "",
+          "description": ""
+        }
+      },
+      "details": {}
+    },
+    "onnxruntime_web_version": "1.31.1",
+    "models": {
+      "unconditional": {
+        "modelKind": "unconditional",
+        "loadMs": 795,
+        "fetchElapsedMs": 30.300000000745058,
+        "sessionInitMs": 758.5,
+        "modelBytes": 7948186,
+        "modelSha256": "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+        "inputNames": [
+          "x_t",
+          "timestep"
+        ],
+        "outputNames": [
+          "predicted_noise"
+        ],
+        "providerEvidence": {
+          "requestedExecutionProviders": [
+            {
+              "name": "webgpu",
+              "preferredLayout": "NCHW",
+              "forceCpuNodeNames": [],
+              "validationMode": "basic"
+            }
+          ],
+          "sessionReportedProviders": null,
+          "webgpuDeviceCreated": true,
+          "webgpuAdapterAvailable": true,
+          "adapterInfo": {
+            "vendor": "nvidia",
+            "architecture": "blackwell"
+          },
+          "cpuOrWasmExecutionProviderRequested": false,
+          "forceCpuNodeNames": [],
+          "otherExecutionProvidersRequested": false,
+          "cpuAssistedNodeTypes": [
+            "Reshape"
+          ],
+          "allNodesAssignedToWebGpu": false,
+          "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+          "verified": true
+        },
+        "gpu": {
+          "code": "available",
+          "adapterInfo": {
+            "hasAdapter": true,
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": ""
+            }
+          }
+        },
+        "cacheReused": false,
+        "modelType": "unconditional"
+      },
+      "conditional": {
+        "modelKind": "conditional",
+        "loadMs": 91,
+        "fetchElapsedMs": 32.399999998509884,
+        "sessionInitMs": 53.19999999925494,
+        "modelBytes": 7984916,
+        "modelSha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+        "inputNames": [
+          "x_t",
+          "timestep",
+          "class_label"
+        ],
+        "outputNames": [
+          "predicted_noise"
+        ],
+        "providerEvidence": {
+          "requestedExecutionProviders": [
+            {
+              "name": "webgpu",
+              "preferredLayout": "NCHW",
+              "forceCpuNodeNames": [],
+              "validationMode": "basic"
+            }
+          ],
+          "sessionReportedProviders": null,
+          "webgpuDeviceCreated": true,
+          "webgpuAdapterAvailable": true,
+          "adapterInfo": {
+            "vendor": "nvidia",
+            "architecture": "blackwell"
+          },
+          "cpuOrWasmExecutionProviderRequested": false,
+          "forceCpuNodeNames": [],
+          "otherExecutionProvidersRequested": false,
+          "cpuAssistedNodeTypes": [
+            "Reshape"
+          ],
+          "allNodesAssignedToWebGpu": false,
+          "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+          "verified": true
+        },
+        "gpu": {
+          "code": "available",
+          "adapterInfo": {
+            "hasAdapter": true,
+            "info": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "device": "",
+              "description": ""
+            }
+          }
+        },
+        "cacheReused": false,
+        "modelType": "conditional"
+      }
+    },
+    "page_error_count": 0,
+    "console_messages": [
+      {
+        "level": "debug",
+        "text": "[vite] connecting..."
+      },
+      {
+        "level": "debug",
+        "text": "[vite] connected."
+      },
+      {
+        "level": "warning",
+        "text": "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+      },
+      {
+        "level": "warning",
+        "text": "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+      },
+      {
+        "level": "warning",
+        "text": "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+      },
+      {
+        "level": "warning",
+        "text": "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+      },
+      {
+        "level": "error",
+        "text": "\u001b[0;93m2026-12-19 21:20:31.088400 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m"
+      },
+      {
+        "level": "error",
+        "text": "\u001b[0;93m2026-12-19 21:20:31.090400 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
+      },
+      {
+        "level": "warning",
+        "text": "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+      },
+      {
+        "level": "error",
+        "text": "\u001b[0;93m2026-12-19 21:20:31.614800 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m"
+      },
+      {
+        "level": "error",
+        "text": "\u001b[0;93m2026-12-19 21:20:31.615200 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
+      }
+    ]
+  },
+  "experiment_a_web_seed": {
+    "context": {
+      "model_kind": "conditional",
+      "class_label": 7,
+      "steps": 10,
+      "transitions": 9,
+      "seed_same_a": 20261117,
+      "seed_same_b": 20261117,
+      "seed_different": 20261118,
+      "note": "JavaScript Mulberry32 PRNG; not intended to match torch.manual_seed."
+    },
+    "runs": [
+      {
+        "label": "sameA",
+        "modelKind": "conditional",
+        "classLabel": 7,
+        "steps": 10,
+        "transitions": 9,
+        "seed": 20261117,
+        "elapsedMs": 84.80000000074506,
+        "initialNoiseBase64": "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",
+        "initialNoiseSha256": "f869275f5096e70be7e098cff168045c852ea6823588704a4cf9d6e4afdd1781",
+        "modelSha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+        "tensorBase64": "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",
+        "sha256": "2f6833ca24f19d4e10a4ff7305c8bfb6fbb7f17f97fbfab46dfe5973abd95d8b",
+        "summary": {
+          "length": 1024,
+          "finite": true,
+          "min": -1,
+          "max": 1
+        },
+        "raw_tensor_file": "experiments/web_alignment_raw/browser_webgpu/seed_experiment_sameA_seed20261117.bin",
+        "raw_tensor_bytes": 4096,
+        "raw_tensor_sha256": "2f6833ca24f19d4e10a4ff7305c8bfb6fbb7f17f97fbfab46dfe5973abd95d8b",
+        "initial_noise_raw_file": "experiments/web_alignment_raw/browser_webgpu/seed_experiment_sameA_seed20261117_initial_noise.bin",
+        "initial_noise_raw_bytes": 4096,
+        "elapsed_ms": 84.80000000074506
+      },
+      {
+        "label": "sameB",
+        "modelKind": "conditional",
+        "classLabel": 7,
+        "steps": 10,
+        "transitions": 9,
+        "seed": 20261117,
+        "elapsedMs": 76.10000000149012,
+        "initialNoiseBase64": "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",
+        "initialNoiseSha256": "f869275f5096e70be7e098cff168045c852ea6823588704a4cf9d6e4afdd1781",
+        "modelSha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+        "tensorBase64": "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",
+        "sha256": "2f6833ca24f19d4e10a4ff7305c8bfb6fbb7f17f97fbfab46dfe5973abd95d8b",
+        "summary": {
+          "length": 1024,
+          "finite": true,
+          "min": -1,
+          "max": 1
+        },
+        "raw_tensor_file": "experiments/web_alignment_raw/browser_webgpu/seed_experiment_sameB_seed20261117.bin",
+        "raw_tensor_bytes": 4096,
+        "raw_tensor_sha256": "2f6833ca24f19d4e10a4ff7305c8bfb6fbb7f17f97fbfab46dfe5973abd95d8b",
+        "initial_noise_raw_file": "experiments/web_alignment_raw/browser_webgpu/seed_experiment_sameB_seed20261117_initial_noise.bin",
+        "initial_noise_raw_bytes": 4096,
+        "elapsed_ms": 76.10000000149012
+      },
+      {
+        "label": "different",
+        "modelKind": "conditional",
+        "classLabel": 7,
+        "steps": 10,
+        "transitions": 9,
+        "seed": 20261118,
+        "elapsedMs": 77,
+        "initialNoiseBase64": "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",
+        "initialNoiseSha256": "75b60fb689d5a0fb062affbbede120d0d6c95b460b769bff5b8e8985b78c759e",
+        "modelSha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+        "tensorBase64": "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",
+        "sha256": "947c35483a26d6f8468ef825e7243a10906ef862cf2e31a288399600e26854d8",
+        "summary": {
+          "length": 1024,
+          "finite": true,
+          "min": -1,
+          "max": 1
+        },
+        "raw_tensor_file": "experiments/web_alignment_raw/browser_webgpu/seed_experiment_different_seed20261118.bin",
+        "raw_tensor_bytes": 4096,
+        "raw_tensor_sha256": "947c35483a26d6f8468ef825e7243a10906ef862cf2e31a288399600e26854d8",
+        "initial_noise_raw_file": "experiments/web_alignment_raw/browser_webgpu/seed_experiment_different_seed20261118_initial_noise.bin",
+        "initial_noise_raw_bytes": 4096,
+        "elapsed_ms": 77
+      }
+    ],
+    "independent_byte_comparisons": {
+      "same_seed_output_bit_exact": true,
+      "same_seed_byte_difference_count": 0,
+      "same_seed_float32_exact": true,
+      "same_seed_initial_noise_byte_exact": true,
+      "different_seed_initial_noise_differs": true,
+      "different_seed_output_differs": true,
+      "different_seed_float32_changed_elements": 972,
+      "same_seed_vs_different_seed": {
+        "shape": [
+          1,
+          1,
+          32,
+          32
+        ],
+        "all_finite": true,
+        "left_non_finite_count": 0,
+        "right_non_finite_count": 0,
+        "identical_float32": false,
+        "different_element_count": 972,
+        "mean_abs_error": 0.14006513404152088,
+        "max_abs_error": 2.0,
+        "root_mean_square_error": 0.42250574910422317
+      }
+    },
+    "interpretation": "This checks reproducibility of the browser's explicit Mulberry32 PRNG. It is not a claim that the same numeric seed matches torch.manual_seed."
+  },
+  "experiment_b_single_step": {
+    "models": {
+      "unconditional": {
+        "class_label": null,
+        "timestep": 999,
+        "timings_ms": {
+          "first_run": 290.9000000022352,
+          "warm_run": 15.099999997764826
+        },
+        "browser_first_vs_warm": {
+          "bit_exact": true,
+          "float32_comparison": {
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "all_finite": true,
+            "left_non_finite_count": 0,
+            "right_non_finite_count": 0,
+            "identical_float32": true,
+            "different_element_count": 0,
+            "mean_abs_error": 0.0,
+            "max_abs_error": 0.0,
+            "root_mean_square_error": 0.0
+          }
+        },
+        "layer_comparisons": {
+          "pytorch_vs_onnxruntime_python_cpu": {
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "all_finite": true,
+            "left_non_finite_count": 0,
+            "right_non_finite_count": 0,
+            "identical_float32": false,
+            "different_element_count": 909,
+            "mean_abs_error": 1.492990122642368e-07,
+            "max_abs_error": 7.152557373046875e-07,
+            "root_mean_square_error": 1.927816991105818e-07
+          },
+          "pytorch_vs_webgpu": {
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "all_finite": true,
+            "left_non_finite_count": 0,
+            "right_non_finite_count": 0,
+            "identical_float32": false,
+            "different_element_count": 952,
+            "mean_abs_error": 2.6965153665514663e-07,
+            "max_abs_error": 1.6689300537109375e-06,
+            "root_mean_square_error": 3.752169971301777e-07
+          },
+          "onnxruntime_python_cpu_vs_webgpu": {
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "all_finite": true,
+            "left_non_finite_count": 0,
+            "right_non_finite_count": 0,
+            "identical_float32": false,
+            "different_element_count": 926,
+            "mean_abs_error": 2.7242185751674697e-07,
+            "max_abs_error": 1.9073486328125e-06,
+            "root_mean_square_error": 3.8650665607232293e-07
+          }
+        },
+        "webgpu_output": {
+          "raw_file": "experiments/web_alignment_raw/browser_webgpu/unconditional_single_t999_warm.bin",
+          "raw_bytes": 4096,
+          "sha256": "8b37e417de88eb111a5fa39269f6f4b9daa1ad580028b8a4570503b7321dda87",
+          "shape": [
+            1,
+            1,
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "byte_order": "little-endian",
+          "order": "C-order",
+          "finite": true,
+          "non_finite_count": 0,
+          "min": -3.179887294769287,
+          "max": 3.2300162315368652,
+          "mean": -0.0415437199835651,
+          "std": 1.0213940757986397
+        },
+        "fixture_expected_max_abs_difference_reported_by_browser": 1.6689300537109375e-06,
+        "provider_evidence": {
+          "requestedExecutionProviders": [
+            {
+              "name": "webgpu",
+              "preferredLayout": "NCHW",
+              "forceCpuNodeNames": [],
+              "validationMode": "basic"
+            }
+          ],
+          "sessionReportedProviders": null,
+          "webgpuDeviceCreated": true,
+          "webgpuAdapterAvailable": true,
+          "adapterInfo": {
+            "vendor": "nvidia",
+            "architecture": "blackwell"
+          },
+          "cpuOrWasmExecutionProviderRequested": false,
+          "forceCpuNodeNames": [],
+          "otherExecutionProvidersRequested": false,
+          "cpuAssistedNodeTypes": [
+            "Reshape"
+          ],
+          "allNodesAssignedToWebGpu": false,
+          "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+          "verified": true
+        }
+      },
+      "conditional": {
+        "class_label": 7,
+        "timestep": 999,
+        "timings_ms": {
+          "first_run": 30.399999998509884,
+          "warm_run": 12.799999997019768
+        },
+        "browser_first_vs_warm": {
+          "bit_exact": true,
+          "float32_comparison": {
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "all_finite": true,
+            "left_non_finite_count": 0,
+            "right_non_finite_count": 0,
+            "identical_float32": true,
+            "different_element_count": 0,
+            "mean_abs_error": 0.0,
+            "max_abs_error": 0.0,
+            "root_mean_square_error": 0.0
+          }
+        },
+        "layer_comparisons": {
+          "pytorch_vs_onnxruntime_python_cpu": {
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "all_finite": true,
+            "left_non_finite_count": 0,
+            "right_non_finite_count": 0,
+            "identical_float32": false,
+            "different_element_count": 897,
+            "mean_abs_error": 1.418143256159965e-07,
+            "max_abs_error": 9.5367431640625e-07,
+            "root_mean_square_error": 1.8924667286834684e-07
+          },
+          "pytorch_vs_webgpu": {
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "all_finite": true,
+            "left_non_finite_count": 0,
+            "right_non_finite_count": 0,
+            "identical_float32": false,
+            "different_element_count": 953,
+            "mean_abs_error": 2.682249942154158e-07,
+            "max_abs_error": 1.9073486328125e-06,
+            "root_mean_square_error": 3.70449884296681e-07
+          },
+          "onnxruntime_python_cpu_vs_webgpu": {
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "all_finite": true,
+            "left_non_finite_count": 0,
+            "right_non_finite_count": 0,
+            "identical_float32": false,
+            "different_element_count": 933,
+            "mean_abs_error": 2.6353245630161837e-07,
+            "max_abs_error": 1.9073486328125e-06,
+            "root_mean_square_error": 3.728853818989422e-07
+          }
+        },
+        "webgpu_output": {
+          "raw_file": "experiments/web_alignment_raw/browser_webgpu/conditional_label7_single_t999_warm.bin",
+          "raw_bytes": 4096,
+          "sha256": "fb85766470b955bd7a9579c0429f1d73a6311ab76bec6791b07db1efdab42da8",
+          "shape": [
+            1,
+            1,
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "byte_order": "little-endian",
+          "order": "C-order",
+          "finite": true,
+          "non_finite_count": 0,
+          "min": -3.139176845550537,
+          "max": 3.2219038009643555,
+          "mean": -0.02351801578515733,
+          "std": 1.0180090782010782
+        },
+        "fixture_expected_max_abs_difference_reported_by_browser": 1.9073486328125e-06,
+        "provider_evidence": {
+          "requestedExecutionProviders": [
+            {
+              "name": "webgpu",
+              "preferredLayout": "NCHW",
+              "forceCpuNodeNames": [],
+              "validationMode": "basic"
+            }
+          ],
+          "sessionReportedProviders": null,
+          "webgpuDeviceCreated": true,
+          "webgpuAdapterAvailable": true,
+          "adapterInfo": {
+            "vendor": "nvidia",
+            "architecture": "blackwell"
+          },
+          "cpuOrWasmExecutionProviderRequested": false,
+          "forceCpuNodeNames": [],
+          "otherExecutionProvidersRequested": false,
+          "cpuAssistedNodeTypes": [
+            "Reshape"
+          ],
+          "allNodesAssignedToWebGpu": false,
+          "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+          "verified": true
+        }
+      }
+    }
+  },
+  "experiment_c_full_ddim": {
+    "method": "DDIM",
+    "eta": 0.0,
+    "models": {
+      "unconditional": {
+        "steps": {
+          "10": {
+            "steps": 10,
+            "time_points": 10,
+            "transitions": 9,
+            "timestep_sequence": [
+              999,
+              888,
+              777,
+              666,
+              555,
+              444,
+              333,
+              222,
+              111,
+              0
+            ],
+            "eta": 0,
+            "initial_noise_sha256": "873e1850373ed89e122f04c7a54c98298137a877c12fdccc3234f34d3839f1d1",
+            "model_sha256": "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+            "browser_sampling_elapsed_ms": 92.80000000074506,
+            "layer_comparisons": {
+              "pytorch_vs_onnxruntime_python_cpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 851,
+                "mean_abs_error": 2.611637910376885e-07,
+                "max_abs_error": 5.450157914310694e-06,
+                "root_mean_square_error": 6.41420011233839e-07
+              },
+              "pytorch_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 878,
+                "mean_abs_error": 3.326343858134351e-07,
+                "max_abs_error": 5.304813385009766e-06,
+                "root_mean_square_error": 7.31022220196358e-07
+              },
+              "onnxruntime_python_cpu_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 914,
+                "mean_abs_error": 5.220978209763416e-07,
+                "max_abs_error": 7.808208465576172e-06,
+                "root_mean_square_error": 1.1201936063316642e-06
+              }
+            },
+            "webgpu_output": {
+              "raw_file": "experiments/web_alignment_raw/browser_webgpu/unconditional_ddim_10_final.bin",
+              "raw_bytes": 4096,
+              "sha256": "78e9eb8df5d3808f7227b952da2e03cff05d4ff267d538d36a7346516314e3fd",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "byte_order": "little-endian",
+              "order": "C-order",
+              "finite": true,
+              "non_finite_count": 0,
+              "min": -1.0,
+              "max": 1.0,
+              "mean": -0.4925190950760907,
+              "std": 0.640344737244377
+            },
+            "fixture_expected_max_abs_difference_reported_by_browser": 5.304813385009766e-06
+          },
+          "20": {
+            "steps": 20,
+            "time_points": 20,
+            "transitions": 19,
+            "timestep_sequence": [
+              999,
+              946,
+              894,
+              841,
+              789,
+              736,
+              684,
+              631,
+              578,
+              526,
+              473,
+              421,
+              368,
+              315,
+              263,
+              210,
+              158,
+              105,
+              53,
+              0
+            ],
+            "eta": 0,
+            "initial_noise_sha256": "873e1850373ed89e122f04c7a54c98298137a877c12fdccc3234f34d3839f1d1",
+            "model_sha256": "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+            "browser_sampling_elapsed_ms": 198.80000000074506,
+            "layer_comparisons": {
+              "pytorch_vs_onnxruntime_python_cpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 761,
+                "mean_abs_error": 1.5861621704971185e-07,
+                "max_abs_error": 3.635883331298828e-06,
+                "root_mean_square_error": 4.221954376063754e-07
+              },
+              "pytorch_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 812,
+                "mean_abs_error": 2.0802008293685503e-07,
+                "max_abs_error": 4.5746564865112305e-06,
+                "root_mean_square_error": 5.103178087323141e-07
+              },
+              "onnxruntime_python_cpu_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 847,
+                "mean_abs_error": 1.6356909782189177e-07,
+                "max_abs_error": 2.8014183044433594e-06,
+                "root_mean_square_error": 3.1181997086523435e-07
+              }
+            },
+            "webgpu_output": {
+              "raw_file": "experiments/web_alignment_raw/browser_webgpu/unconditional_ddim_20_final.bin",
+              "raw_bytes": 4096,
+              "sha256": "6325162e4804b3b0432fb00d366a140e5c302938e97acc064d6f18a70359b19b",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "byte_order": "little-endian",
+              "order": "C-order",
+              "finite": true,
+              "non_finite_count": 0,
+              "min": -1.0,
+              "max": 1.0,
+              "mean": -0.4868801817860344,
+              "std": 0.6524878387652483
+            },
+            "fixture_expected_max_abs_difference_reported_by_browser": 4.5746564865112305e-06
+          },
+          "50": {
+            "steps": 50,
+            "time_points": 50,
+            "transitions": 49,
+            "timestep_sequence": [
+              999,
+              979,
+              958,
+              938,
+              917,
+              897,
+              877,
+              856,
+              836,
+              816,
+              795,
+              775,
+              754,
+              734,
+              714,
+              693,
+              673,
+              652,
+              632,
+              612,
+              591,
+              571,
+              550,
+              530,
+              510,
+              489,
+              469,
+              449,
+              428,
+              408,
+              387,
+              367,
+              347,
+              326,
+              306,
+              285,
+              265,
+              245,
+              224,
+              204,
+              183,
+              163,
+              143,
+              122,
+              102,
+              82,
+              61,
+              41,
+              20,
+              0
+            ],
+            "eta": 0,
+            "initial_noise_sha256": "873e1850373ed89e122f04c7a54c98298137a877c12fdccc3234f34d3839f1d1",
+            "model_sha256": "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+            "browser_sampling_elapsed_ms": 466.69999999925494,
+            "layer_comparisons": {
+              "pytorch_vs_onnxruntime_python_cpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 730,
+                "mean_abs_error": 8.957204045145772e-08,
+                "max_abs_error": 1.6838312149047852e-06,
+                "root_mean_square_error": 2.150613008497648e-07
+              },
+              "pytorch_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 828,
+                "mean_abs_error": 2.274036319249717e-07,
+                "max_abs_error": 5.513429641723633e-06,
+                "root_mean_square_error": 5.322936370553255e-07
+              },
+              "onnxruntime_python_cpu_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 862,
+                "mean_abs_error": 2.3862736497903825e-07,
+                "max_abs_error": 3.829598426818848e-06,
+                "root_mean_square_error": 5.244411177080111e-07
+              }
+            },
+            "webgpu_output": {
+              "raw_file": "experiments/web_alignment_raw/browser_webgpu/unconditional_ddim_50_final.bin",
+              "raw_bytes": 4096,
+              "sha256": "cb8980ab82c784b13f51e44e4903f5a1bb3c4e5f4d02b9da335ddff1c6416c17",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "byte_order": "little-endian",
+              "order": "C-order",
+              "finite": true,
+              "non_finite_count": 0,
+              "min": -1.0,
+              "max": 1.0,
+              "mean": -0.48533376822479113,
+              "std": 0.6571820870449784
+            },
+            "fixture_expected_max_abs_difference_reported_by_browser": 5.513429641723633e-06
+          },
+          "200": {
+            "steps": 200,
+            "time_points": 200,
+            "transitions": 199,
+            "timestep_sequence": [
+              999,
+              994,
+              989,
+              984,
+              979,
+              974,
+              969,
+              964,
+              959,
+              954,
+              949,
+              944,
+              939,
+              934,
+              929,
+              924,
+              919,
+              914,
+              909,
+              904,
+              899,
+              894,
+              889,
+              884,
+              879,
+              873,
+              868,
+              863,
+              858,
+              853,
+              848,
+              843,
+              838,
+              833,
+              828,
+              823,
+              818,
+              813,
+              808,
+              803,
+              798,
+              793,
+              788,
+              783,
+              778,
+              773,
+              768,
+              763,
+              758,
+              753,
+              748,
+              743,
+              738,
+              733,
+              728,
+              723,
+              718,
+              713,
+              708,
+              703,
+              698,
+              693,
+              688,
+              683,
+              678,
+              673,
+              668,
+              663,
+              658,
+              653,
+              648,
+              643,
+              638,
+              633,
+              628,
+              622,
+              617,
+              612,
+              607,
+              602,
+              597,
+              592,
+              587,
+              582,
+              577,
+              572,
+              567,
+              562,
+              557,
+              552,
+              547,
+              542,
+              537,
+              532,
+              527,
+              522,
+              517,
+              512,
+              507,
+              502,
+              497,
+              492,
+              487,
+              482,
+              477,
+              472,
+              467,
+              462,
+              457,
+              452,
+              447,
+              442,
+              437,
+              432,
+              427,
+              422,
+              417,
+              412,
+              407,
+              402,
+              397,
+              392,
+              387,
+              382,
+              377,
+              371,
+              366,
+              361,
+              356,
+              351,
+              346,
+              341,
+              336,
+              331,
+              326,
+              321,
+              316,
+              311,
+              306,
+              301,
+              296,
+              291,
+              286,
+              281,
+              276,
+              271,
+              266,
+              261,
+              256,
+              251,
+              246,
+              241,
+              236,
+              231,
+              226,
+              221,
+              216,
+              211,
+              206,
+              201,
+              196,
+              191,
+              186,
+              181,
+              176,
+              171,
+              166,
+              161,
+              156,
+              151,
+              146,
+              141,
+              136,
+              131,
+              126,
+              120,
+              115,
+              110,
+              105,
+              100,
+              95,
+              90,
+              85,
+              80,
+              75,
+              70,
+              65,
+              60,
+              55,
+              50,
+              45,
+              40,
+              35,
+              30,
+              25,
+              20,
+              15,
+              10,
+              5,
+              0
+            ],
+            "eta": 0,
+            "initial_noise_sha256": "873e1850373ed89e122f04c7a54c98298137a877c12fdccc3234f34d3839f1d1",
+            "model_sha256": "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+            "browser_sampling_elapsed_ms": 1858,
+            "layer_comparisons": {
+              "pytorch_vs_onnxruntime_python_cpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 675,
+                "mean_abs_error": 1.0245230441796593e-07,
+                "max_abs_error": 1.9669532775878906e-06,
+                "root_mean_square_error": 2.599927286149496e-07
+              },
+              "pytorch_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 828,
+                "mean_abs_error": 1.915165057653212e-07,
+                "max_abs_error": 4.291534423828125e-06,
+                "root_mean_square_error": 4.971683515390068e-07
+              },
+              "onnxruntime_python_cpu_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 851,
+                "mean_abs_error": 1.9635604076029267e-07,
+                "max_abs_error": 4.805624485015869e-06,
+                "root_mean_square_error": 4.784492866654067e-07
+              }
+            },
+            "webgpu_output": {
+              "raw_file": "experiments/web_alignment_raw/browser_webgpu/unconditional_ddim_200_final.bin",
+              "raw_bytes": 4096,
+              "sha256": "f64c757f959487ab7c8657b9078a237a97e686dff8d7b85290675eb60484fa71",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "byte_order": "little-endian",
+              "order": "C-order",
+              "finite": true,
+              "non_finite_count": 0,
+              "min": -1.0,
+              "max": 1.0,
+              "mean": -0.48537362526593597,
+              "std": 0.6595051790755031
+            },
+            "fixture_expected_max_abs_difference_reported_by_browser": 4.291534423828125e-06
+          }
+        }
+      },
+      "conditional": {
+        "steps": {
+          "10": {
+            "steps": 10,
+            "time_points": 10,
+            "transitions": 9,
+            "timestep_sequence": [
+              999,
+              888,
+              777,
+              666,
+              555,
+              444,
+              333,
+              222,
+              111,
+              0
+            ],
+            "eta": 0,
+            "initial_noise_sha256": "873e1850373ed89e122f04c7a54c98298137a877c12fdccc3234f34d3839f1d1",
+            "model_sha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+            "browser_sampling_elapsed_ms": 91.09999999776483,
+            "layer_comparisons": {
+              "pytorch_vs_onnxruntime_python_cpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 747,
+                "mean_abs_error": 4.1260233274442726e-07,
+                "max_abs_error": 1.671910285949707e-05,
+                "root_mean_square_error": 1.4514349332525795e-06
+              },
+              "pytorch_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 764,
+                "mean_abs_error": 3.155967078782851e-07,
+                "max_abs_error": 6.9141387939453125e-06,
+                "root_mean_square_error": 8.735705649907392e-07
+              },
+              "onnxruntime_python_cpu_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 770,
+                "mean_abs_error": 3.17303772590094e-07,
+                "max_abs_error": 1.2159347534179688e-05,
+                "root_mean_square_error": 1.015056071499156e-06
+              }
+            },
+            "webgpu_output": {
+              "raw_file": "experiments/web_alignment_raw/browser_webgpu/conditional_label7_ddim_10_final.bin",
+              "raw_bytes": 4096,
+              "sha256": "733e30592830abead5de0e5cdbedcf6fcfc135b5540ba48d7d28f7b3c25bee21",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "byte_order": "little-endian",
+              "order": "C-order",
+              "finite": true,
+              "non_finite_count": 0,
+              "min": -1.0,
+              "max": 1.0,
+              "mean": -0.6363528081200229,
+              "std": 0.5309344995482083
+            },
+            "fixture_expected_max_abs_difference_reported_by_browser": 6.9141387939453125e-06
+          },
+          "20": {
+            "steps": 20,
+            "time_points": 20,
+            "transitions": 19,
+            "timestep_sequence": [
+              999,
+              946,
+              894,
+              841,
+              789,
+              736,
+              684,
+              631,
+              578,
+              526,
+              473,
+              421,
+              368,
+              315,
+              263,
+              210,
+              158,
+              105,
+              53,
+              0
+            ],
+            "eta": 0,
+            "initial_noise_sha256": "873e1850373ed89e122f04c7a54c98298137a877c12fdccc3234f34d3839f1d1",
+            "model_sha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+            "browser_sampling_elapsed_ms": 167.69999999925494,
+            "layer_comparisons": {
+              "pytorch_vs_onnxruntime_python_cpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 657,
+                "mean_abs_error": 2.1970083707856247e-07,
+                "max_abs_error": 1.1999160051345825e-05,
+                "root_mean_square_error": 8.736430986150473e-07
+              },
+              "pytorch_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 663,
+                "mean_abs_error": 1.8179542848884012e-07,
+                "max_abs_error": 5.073845386505127e-06,
+                "root_mean_square_error": 4.968374897298042e-07
+              },
+              "onnxruntime_python_cpu_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 671,
+                "mean_abs_error": 2.2455020598499686e-07,
+                "max_abs_error": 1.3917684555053711e-05,
+                "root_mean_square_error": 8.980231086250961e-07
+              }
+            },
+            "webgpu_output": {
+              "raw_file": "experiments/web_alignment_raw/browser_webgpu/conditional_label7_ddim_20_final.bin",
+              "raw_bytes": 4096,
+              "sha256": "0e42f85bc436028dcd9eafeedecb611951300318767d1cb4c8f7d8b8fe3abbcd",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "byte_order": "little-endian",
+              "order": "C-order",
+              "finite": true,
+              "non_finite_count": 0,
+              "min": -1.0,
+              "max": 1.0,
+              "mean": -0.6209873405115331,
+              "std": 0.5550439934337414
+            },
+            "fixture_expected_max_abs_difference_reported_by_browser": 5.073845386505127e-06
+          },
+          "50": {
+            "steps": 50,
+            "time_points": 50,
+            "transitions": 49,
+            "timestep_sequence": [
+              999,
+              979,
+              958,
+              938,
+              917,
+              897,
+              877,
+              856,
+              836,
+              816,
+              795,
+              775,
+              754,
+              734,
+              714,
+              693,
+              673,
+              652,
+              632,
+              612,
+              591,
+              571,
+              550,
+              530,
+              510,
+              489,
+              469,
+              449,
+              428,
+              408,
+              387,
+              367,
+              347,
+              326,
+              306,
+              285,
+              265,
+              245,
+              224,
+              204,
+              183,
+              163,
+              143,
+              122,
+              102,
+              82,
+              61,
+              41,
+              20,
+              0
+            ],
+            "eta": 0,
+            "initial_noise_sha256": "873e1850373ed89e122f04c7a54c98298137a877c12fdccc3234f34d3839f1d1",
+            "model_sha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+            "browser_sampling_elapsed_ms": 433.80000000074506,
+            "layer_comparisons": {
+              "pytorch_vs_onnxruntime_python_cpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 535,
+                "mean_abs_error": 1.4378701962414198e-07,
+                "max_abs_error": 7.718801498413086e-06,
+                "root_mean_square_error": 5.247774275917458e-07
+              },
+              "pytorch_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 603,
+                "mean_abs_error": 1.186007807518763e-07,
+                "max_abs_error": 2.384185791015625e-06,
+                "root_mean_square_error": 2.9756864890136503e-07
+              },
+              "onnxruntime_python_cpu_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 605,
+                "mean_abs_error": 1.3826269196215435e-07,
+                "max_abs_error": 8.940696716308594e-06,
+                "root_mean_square_error": 4.93428987900156e-07
+              }
+            },
+            "webgpu_output": {
+              "raw_file": "experiments/web_alignment_raw/browser_webgpu/conditional_label7_ddim_50_final.bin",
+              "raw_bytes": 4096,
+              "sha256": "90ae87bbbfa0975445afbe3fdebcfc9599b03d5fbdf918b4d700f530f6c2c6cb",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "byte_order": "little-endian",
+              "order": "C-order",
+              "finite": true,
+              "non_finite_count": 0,
+              "min": -1.0,
+              "max": 1.0,
+              "mean": -0.6113591014114377,
+              "std": 0.5698228451408853
+            },
+            "fixture_expected_max_abs_difference_reported_by_browser": 2.384185791015625e-06
+          },
+          "200": {
+            "steps": 200,
+            "time_points": 200,
+            "transitions": 199,
+            "timestep_sequence": [
+              999,
+              994,
+              989,
+              984,
+              979,
+              974,
+              969,
+              964,
+              959,
+              954,
+              949,
+              944,
+              939,
+              934,
+              929,
+              924,
+              919,
+              914,
+              909,
+              904,
+              899,
+              894,
+              889,
+              884,
+              879,
+              873,
+              868,
+              863,
+              858,
+              853,
+              848,
+              843,
+              838,
+              833,
+              828,
+              823,
+              818,
+              813,
+              808,
+              803,
+              798,
+              793,
+              788,
+              783,
+              778,
+              773,
+              768,
+              763,
+              758,
+              753,
+              748,
+              743,
+              738,
+              733,
+              728,
+              723,
+              718,
+              713,
+              708,
+              703,
+              698,
+              693,
+              688,
+              683,
+              678,
+              673,
+              668,
+              663,
+              658,
+              653,
+              648,
+              643,
+              638,
+              633,
+              628,
+              622,
+              617,
+              612,
+              607,
+              602,
+              597,
+              592,
+              587,
+              582,
+              577,
+              572,
+              567,
+              562,
+              557,
+              552,
+              547,
+              542,
+              537,
+              532,
+              527,
+              522,
+              517,
+              512,
+              507,
+              502,
+              497,
+              492,
+              487,
+              482,
+              477,
+              472,
+              467,
+              462,
+              457,
+              452,
+              447,
+              442,
+              437,
+              432,
+              427,
+              422,
+              417,
+              412,
+              407,
+              402,
+              397,
+              392,
+              387,
+              382,
+              377,
+              371,
+              366,
+              361,
+              356,
+              351,
+              346,
+              341,
+              336,
+              331,
+              326,
+              321,
+              316,
+              311,
+              306,
+              301,
+              296,
+              291,
+              286,
+              281,
+              276,
+              271,
+              266,
+              261,
+              256,
+              251,
+              246,
+              241,
+              236,
+              231,
+              226,
+              221,
+              216,
+              211,
+              206,
+              201,
+              196,
+              191,
+              186,
+              181,
+              176,
+              171,
+              166,
+              161,
+              156,
+              151,
+              146,
+              141,
+              136,
+              131,
+              126,
+              120,
+              115,
+              110,
+              105,
+              100,
+              95,
+              90,
+              85,
+              80,
+              75,
+              70,
+              65,
+              60,
+              55,
+              50,
+              45,
+              40,
+              35,
+              30,
+              25,
+              20,
+              15,
+              10,
+              5,
+              0
+            ],
+            "eta": 0,
+            "initial_noise_sha256": "873e1850373ed89e122f04c7a54c98298137a877c12fdccc3234f34d3839f1d1",
+            "model_sha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+            "browser_sampling_elapsed_ms": 1785.199999999255,
+            "layer_comparisons": {
+              "pytorch_vs_onnxruntime_python_cpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 545,
+                "mean_abs_error": 8.233249104705465e-08,
+                "max_abs_error": 2.1457672119140625e-06,
+                "root_mean_square_error": 2.375670816523908e-07
+              },
+              "pytorch_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 584,
+                "mean_abs_error": 1.3729263059758523e-07,
+                "max_abs_error": 7.927417755126953e-06,
+                "root_mean_square_error": 5.346206624087467e-07
+              },
+              "onnxruntime_python_cpu_vs_webgpu": {
+                "shape": [
+                  1,
+                  1,
+                  32,
+                  32
+                ],
+                "all_finite": true,
+                "left_non_finite_count": 0,
+                "right_non_finite_count": 0,
+                "identical_float32": false,
+                "different_element_count": 589,
+                "mean_abs_error": 1.281849222323217e-07,
+                "max_abs_error": 7.092952728271484e-06,
+                "root_mean_square_error": 4.849221812119847e-07
+              }
+            },
+            "webgpu_output": {
+              "raw_file": "experiments/web_alignment_raw/browser_webgpu/conditional_label7_ddim_200_final.bin",
+              "raw_bytes": 4096,
+              "sha256": "9514b99d9599df9b387f13542fe63b81e4ea85b7d20b2d03e44e4dfeb84a7f96",
+              "shape": [
+                1,
+                1,
+                32,
+                32
+              ],
+              "dtype": "float32",
+              "byte_order": "little-endian",
+              "order": "C-order",
+              "finite": true,
+              "non_finite_count": 0,
+              "min": -1.0,
+              "max": 1.0,
+              "mean": -0.606556734844645,
+              "std": 0.5758187556355943
+            },
+            "fixture_expected_max_abs_difference_reported_by_browser": 7.927417755126953e-06
+          }
+        }
+      }
+    }
+  },
+  "image_comparison": {
+    "models": {
+      "unconditional": {
+        "mapping": "uint8 = round((clamp(float32, -1, 1) + 1) * 127.5); PNG is 32x32 single-channel grayscale",
+        "steps": {
+          "10": {
+            "python_expected_png": "experiments/web_alignment_images/python_pytorch_unconditional_ddim_10_32x32.png",
+            "browser_actual_png": "experiments/web_alignment_images/browser_webgpu_unconditional_ddim_10_32x32.png",
+            "mean_abs_pixel_difference": 0.0,
+            "max_pixel_difference": 0,
+            "identical_pixel_count": 1024,
+            "total_pixel_count": 1024,
+            "identical_pixel_fraction": 1.0,
+            "left_pixel_min": 0,
+            "left_pixel_max": 255,
+            "right_pixel_min": 0,
+            "right_pixel_max": 255
+          },
+          "20": {
+            "python_expected_png": "experiments/web_alignment_images/python_pytorch_unconditional_ddim_20_32x32.png",
+            "browser_actual_png": "experiments/web_alignment_images/browser_webgpu_unconditional_ddim_20_32x32.png",
+            "mean_abs_pixel_difference": 0.0,
+            "max_pixel_difference": 0,
+            "identical_pixel_count": 1024,
+            "total_pixel_count": 1024,
+            "identical_pixel_fraction": 1.0,
+            "left_pixel_min": 0,
+            "left_pixel_max": 255,
+            "right_pixel_min": 0,
+            "right_pixel_max": 255
+          },
+          "50": {
+            "python_expected_png": "experiments/web_alignment_images/python_pytorch_unconditional_ddim_50_32x32.png",
+            "browser_actual_png": "experiments/web_alignment_images/browser_webgpu_unconditional_ddim_50_32x32.png",
+            "mean_abs_pixel_difference": 0.0,
+            "max_pixel_difference": 0,
+            "identical_pixel_count": 1024,
+            "total_pixel_count": 1024,
+            "identical_pixel_fraction": 1.0,
+            "left_pixel_min": 0,
+            "left_pixel_max": 255,
+            "right_pixel_min": 0,
+            "right_pixel_max": 255
+          },
+          "200": {
+            "python_expected_png": "experiments/web_alignment_images/python_pytorch_unconditional_ddim_200_32x32.png",
+            "browser_actual_png": "experiments/web_alignment_images/browser_webgpu_unconditional_ddim_200_32x32.png",
+            "mean_abs_pixel_difference": 0.0,
+            "max_pixel_difference": 0,
+            "identical_pixel_count": 1024,
+            "total_pixel_count": 1024,
+            "identical_pixel_fraction": 1.0,
+            "left_pixel_min": 0,
+            "left_pixel_max": 255,
+            "right_pixel_min": 0,
+            "right_pixel_max": 255
+          }
+        }
+      },
+      "conditional": {
+        "mapping": "uint8 = round((clamp(float32, -1, 1) + 1) * 127.5); PNG is 32x32 single-channel grayscale",
+        "steps": {
+          "10": {
+            "python_expected_png": "experiments/web_alignment_images/python_pytorch_conditional_label7_ddim_10_32x32.png",
+            "browser_actual_png": "experiments/web_alignment_images/browser_webgpu_conditional_label7_ddim_10_32x32.png",
+            "mean_abs_pixel_difference": 0.0,
+            "max_pixel_difference": 0,
+            "identical_pixel_count": 1024,
+            "total_pixel_count": 1024,
+            "identical_pixel_fraction": 1.0,
+            "left_pixel_min": 0,
+            "left_pixel_max": 255,
+            "right_pixel_min": 0,
+            "right_pixel_max": 255
+          },
+          "20": {
+            "python_expected_png": "experiments/web_alignment_images/python_pytorch_conditional_label7_ddim_20_32x32.png",
+            "browser_actual_png": "experiments/web_alignment_images/browser_webgpu_conditional_label7_ddim_20_32x32.png",
+            "mean_abs_pixel_difference": 0.0,
+            "max_pixel_difference": 0,
+            "identical_pixel_count": 1024,
+            "total_pixel_count": 1024,
+            "identical_pixel_fraction": 1.0,
+            "left_pixel_min": 0,
+            "left_pixel_max": 255,
+            "right_pixel_min": 0,
+            "right_pixel_max": 255
+          },
+          "50": {
+            "python_expected_png": "experiments/web_alignment_images/python_pytorch_conditional_label7_ddim_50_32x32.png",
+            "browser_actual_png": "experiments/web_alignment_images/browser_webgpu_conditional_label7_ddim_50_32x32.png",
+            "mean_abs_pixel_difference": 0.0,
+            "max_pixel_difference": 0,
+            "identical_pixel_count": 1024,
+            "total_pixel_count": 1024,
+            "identical_pixel_fraction": 1.0,
+            "left_pixel_min": 0,
+            "left_pixel_max": 255,
+            "right_pixel_min": 0,
+            "right_pixel_max": 255
+          },
+          "200": {
+            "python_expected_png": "experiments/web_alignment_images/python_pytorch_conditional_label7_ddim_200_32x32.png",
+            "browser_actual_png": "experiments/web_alignment_images/browser_webgpu_conditional_label7_ddim_200_32x32.png",
+            "mean_abs_pixel_difference": 0.0,
+            "max_pixel_difference": 0,
+            "identical_pixel_count": 1024,
+            "total_pixel_count": 1024,
+            "identical_pixel_fraction": 1.0,
+            "left_pixel_min": 0,
+            "left_pixel_max": 255,
+            "right_pixel_min": 0,
+            "right_pixel_max": 255
+          }
+        }
+      }
+    }
+  },
+  "anomaly_flags": [],
+  "error_chart_data": {
+    "steps": [
+      10,
+      20,
+      50,
+      200
+    ],
+    "series": {
+      "unconditional": {
+        "tensor_mean_abs_error": [
+          3.326343858134351e-07,
+          2.0802008293685503e-07,
+          2.274036319249717e-07,
+          1.915165057653212e-07
+        ],
+        "tensor_max_abs_error": [
+          5.304813385009766e-06,
+          4.5746564865112305e-06,
+          5.513429641723633e-06,
+          4.291534423828125e-06
+        ],
+        "pixel_mean_abs_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixel_max_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "conditional": {
+        "tensor_mean_abs_error": [
+          3.155967078782851e-07,
+          1.8179542848884012e-07,
+          1.186007807518763e-07,
+          1.3729263059758523e-07
+        ],
+        "tensor_max_abs_error": [
+          6.9141387939453125e-06,
+          5.073845386505127e-06,
+          2.384185791015625e-06,
+          7.927417755126953e-06
+        ],
+        "pixel_mean_abs_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixel_max_difference": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "note": "Tensor errors compare PyTorch reference with ONNX Runtime Web WebGPU final tensors. Pixel errors compare mapped uint8 32x32 images. No error is recomputed with a modified formula."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "run_timestamp_utc": "2026-11-04T09:13:02.723073+00:00",
+  "checkpoint": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\formal_cpu_b32_16ep\\checkpoints\\best.pt",
+  "checkpoint_step": 21700,
+  "seed": 123,
+  "initial_noise_sha256": "9fca624277a752c9fa178a40c455d8b1a4d3e33cebd216684baa8b119ca55558",
+  "same_initial_noise_across_experiments": true,
+  "batch_size": 64,
+  "grid_size": [
+    8,
+    8
+  ],
+  "raw_sample_shape": [
+    64,
+    1,
+    32,
+    32
+  ],
+  "device": "cpu",
+  "cpu_threads": 16,
+  "python_version": "3.11.9",
+  "torch_version": "2.11.0+cu128",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "timing_scope": "reverse sampling loop only",
+  "results": {
+    "ddpm_1000": {
+      "display_name": "DDPM 1000-step ancestral",
+      "method": "ddpm",
+      "steps": 1000,
+      "eta": null,
+      "sampling_seconds": 71.41178019999643,
+      "sampling_transitions": 999,
+      "schedule_first": 999,
+      "schedule_last": 0,
+      "image": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\ddim_comparison\\ddpm_1000.png",
+      "statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.5588604211807251,
+        "std": 0.6159839034080505,
+        "near_black_fraction": 0.6201171875,
+        "near_white_fraction": 0.0510406494140625,
+        "minimum_pairwise_mse": 0.0841904878616333,
+        "mean_pairwise_mse": 0.3898560702800751
+      }
+    },
+    "random_200": {
+      "display_name": "DDPM 200-step random",
+      "method": "random",
+      "steps": 200,
+      "eta": null,
+      "sampling_seconds": 15.057973600007244,
+      "sampling_transitions": 199,
+      "schedule_first": 999,
+      "schedule_last": 0,
+      "image": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\ddim_comparison\\random_200.png",
+      "statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.5440412759780884,
+        "std": 0.6236283183097839,
+        "near_black_fraction": 0.6075286865234375,
+        "near_white_fraction": 0.0529937744140625,
+        "minimum_pairwise_mse": 0.09587622433900833,
+        "mean_pairwise_mse": 0.4276498556137085
+      }
+    },
+    "random_50": {
+      "display_name": "DDPM 50-step random",
+      "method": "random",
+      "steps": 50,
+      "eta": null,
+      "sampling_seconds": 3.723916200004169,
+      "sampling_transitions": 49,
+      "schedule_first": 999,
+      "schedule_last": 0,
+      "image": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\ddim_comparison\\random_50.png",
+      "statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.5445501804351807,
+        "std": 0.6219806671142578,
+        "near_black_fraction": 0.605987548828125,
+        "near_white_fraction": 0.0516815185546875,
+        "minimum_pairwise_mse": 0.07982254773378372,
+        "mean_pairwise_mse": 0.4124363660812378
+      }
+    },
+    "ddim_50": {
+      "display_name": "DDIM 50-step eta=0",
+      "method": "ddim",
+      "steps": 50,
+      "eta": 0.0,
+      "sampling_seconds": 3.6644101999991108,
+      "sampling_transitions": 49,
+      "schedule_first": 999,
+      "schedule_last": 0,
+      "image": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\ddim_comparison\\ddim_50.png",
+      "statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.5325014591217041,
+        "std": 0.6272260546684265,
+        "near_black_fraction": 0.57574462890625,
+        "near_white_fraction": 0.0547943115234375,
+        "minimum_pairwise_mse": 0.03530121222138405,
+        "mean_pairwise_mse": 0.41119301319122314
+      }
+    },
+    "ddim_20": {
+      "display_name": "DDIM 20-step eta=0",
+      "method": "ddim",
+      "steps": 20,
+      "eta": 0.0,
+      "sampling_seconds": 1.4168993999919621,
+      "sampling_transitions": 19,
+      "schedule_first": 999,
+      "schedule_last": 0,
+      "image": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\ddim_comparison\\ddim_20.png",
+      "statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.5308932065963745,
+        "std": 0.6250666379928589,
+        "near_black_fraction": 0.5677642822265625,
+        "near_white_fraction": 0.0486907958984375,
+        "minimum_pairwise_mse": 0.03031444549560547,
+        "mean_pairwise_mse": 0.3995141088962555
+      }
+    },
+    "ddim_10": {
+      "display_name": "DDIM 10-step eta=0",
+      "method": "ddim",
+      "steps": 10,
+      "eta": 0.0,
+      "sampling_seconds": 0.6578689000016311,
+      "sampling_transitions": 9,
+      "schedule_first": 999,
+      "schedule_last": 0,
+      "image": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\ddim_comparison\\ddim_10.png",
+      "statistics": {
+        "min": -1.0,
+        "max": 1.0,
+        "mean": -0.5285078883171082,
+        "std": 0.6193763613700867,
+        "near_black_fraction": 0.5502777099609375,
+        "near_white_fraction": 0.0364837646484375,
+        "minimum_pairwise_mse": 0.02537655644118786,
+        "mean_pairwise_mse": 0.37396761775016785
+      }
+    }
+  },
+  "ddim_reproducibility": {
+    "method": "DDIM",
+    "steps": 20,
+    "eta": 0.0,
+    "torch_equal": true,
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0
+  },
+  "combined_figure": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\report\\ddim_step_comparison.png"
+}

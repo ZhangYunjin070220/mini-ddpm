@@ -1,0 +1,399 @@
+{
+  "pages": {
+    "initial": {
+      "status": "WebGPU 可用（nvidia）。模型尚未加载，点击“生成样本”开始。",
+      "statusState": "idle",
+      "progressValue": 0,
+      "progressText": "0% · 0/0",
+      "progressHistory": [],
+      "unconditionalStateHistory": [],
+      "conditionalStateHistory": [],
+      "requested": "unconditional · label=不送入网络 · steps=10 · seed=20261117",
+      "loadedModel": "unconditional · 尚未加载",
+      "loadTime": "—",
+      "runKind": "—",
+      "firstRunTime": "—",
+      "warmRunTime": "—",
+      "generationTime": "—",
+      "sampleTime": "—",
+      "canvasTime": "—",
+      "transitions": "—",
+      "providerStatus": "WebGPU 可用 / session 尚未创建",
+      "alignmentError": "—",
+      "canvasGenerated": "false",
+      "canvasSize": [
+        256,
+        256
+      ],
+      "canvasDescription": "尚未生成图片。Canvas 只显示真实模型输出，不使用随机占位图。",
+      "unconditionalState": "尚未加载",
+      "conditionalState": "尚未加载",
+      "errorVisible": false,
+      "tensor": null,
+      "providerDetails": {
+        "stage": "browser WebGPU capability probe",
+        "code": "available",
+        "adapterInfo": {
+          "hasAdapter": true,
+          "info": {
+            "vendor": "nvidia",
+            "architecture": "blackwell",
+            "device": "",
+            "description": ""
+          }
+        },
+        "sessionCreated": false
+      }
+    },
+    "unconditionalFirst": {
+      "status": "完成：10 个时间点、9 次 transition，first-run 耗时 775.5 ms；Canvas 绘制 0.8 ms。",
+      "statusState": "success",
+      "progressValue": 100,
+      "progressText": "100% · 9/9 · 111→0",
+      "progressHistory": [
+        "0% · 0/9",
+        "11% · 1/9 · 999→888",
+        "22% · 2/9 · 888→777",
+        "33% · 3/9 · 777→666",
+        "44% · 4/9 · 666→555",
+        "56% · 5/9 · 555→444",
+        "67% · 6/9 · 444→333",
+        "78% · 7/9 · 333→222",
+        "89% · 8/9 · 222→111",
+        "100% · 9/9 · 111→0"
+      ],
+      "unconditionalStateHistory": [
+        "正在检测 WebGPU",
+        "正在下载",
+        "正在初始化 WebGPU",
+        "已加载",
+        "已加载 · 1.95 s"
+      ],
+      "conditionalStateHistory": [],
+      "requested": "unconditional · label=不送入网络 · steps=10 · seed=20261117",
+      "loadedModel": "unconditional · 7.58 MiB",
+      "loadTime": "1947.1 ms（fetch + WebGPU init）",
+      "runKind": "first-run（含首次推理/shader 编译）",
+      "firstRunTime": "775.5 ms",
+      "warmRunTime": "—",
+      "generationTime": "775.5 ms（初始噪声 0.5 ms）",
+      "sampleTime": "775.0 ms",
+      "canvasTime": "0.8 ms",
+      "transitions": "9（10 个时间点）",
+      "providerStatus": "WebGPU EP 已启用 · CPU 辅助: Reshape",
+      "alignmentError": "—",
+      "canvasGenerated": "true",
+      "canvasSize": [
+        256,
+        256
+      ],
+      "canvasDescription": "模型：unconditional；label：未输入网络；DDIM 时间点：10；seed：20261117；运行类型：first-run；像素范围 clamp 到 [-1,1]，最近邻放大到 256×256。",
+      "unconditionalState": "已加载 · 1.95 s",
+      "conditionalState": "尚未加载",
+      "errorVisible": false,
+      "tensor": {
+        "length": 1024,
+        "finite": true,
+        "min": -1,
+        "max": 1
+      },
+      "providerDetails": {
+        "modelKind": "unconditional",
+        "modelSha256": "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+        "cacheReused": false,
+        "loadMs": 1947.1000000014901,
+        "fetchElapsedMs": 290.80000000074506,
+        "sessionInitMs": 1649.9000000022352,
+        "runKind": "first-run",
+        "generationMs": 775.5,
+        "initialNoiseMs": 0.5,
+        "samplingMs": 775,
+        "canvasDrawMs": 0.8000000007450581,
+        "inputNames": [
+          "x_t",
+          "timestep"
+        ],
+        "outputNames": [
+          "predicted_noise"
+        ],
+        "requested": {
+          "modelKind": "unconditional",
+          "label": null,
+          "steps": 10,
+          "seed": 20261117,
+          "alignmentMode": false
+        },
+        "providerEvidence": {
+          "requestedExecutionProviders": [
+            {
+              "name": "webgpu",
+              "preferredLayout": "NCHW",
+              "forceCpuNodeNames": [],
+              "validationMode": "basic"
+            }
+          ],
+          "sessionReportedProviders": null,
+          "webgpuDeviceCreated": true,
+          "webgpuAdapterAvailable": true,
+          "adapterInfo": {
+            "vendor": "nvidia",
+            "architecture": "blackwell"
+          },
+          "cpuOrWasmExecutionProviderRequested": false,
+          "forceCpuNodeNames": [],
+          "otherExecutionProvidersRequested": false,
+          "cpuAssistedNodeTypes": [
+            "Reshape"
+          ],
+          "allNodesAssignedToWebGpu": false,
+          "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+          "verified": true
+        }
+      }
+    },
+    "unconditionalWarm": {
+      "status": "完成：10 个时间点、9 次 transition，warm-run 耗时 93.0 ms；Canvas 绘制 0.3 ms。",
+      "statusState": "success",
+      "progressValue": 100,
+      "progressText": "100% · 9/9 · 111→0",
+      "progressHistory": [
+        "0% · 0/0",
+        "0% · 0/9",
+        "11% · 1/9 · 999→888",
+        "22% · 2/9 · 888→777",
+        "33% · 3/9 · 777→666",
+        "44% · 4/9 · 666→555",
+        "56% · 5/9 · 555→444",
+        "67% · 6/9 · 444→333",
+        "78% · 7/9 · 333→222",
+        "89% · 8/9 · 222→111",
+        "100% · 9/9 · 111→0"
+      ],
+      "unconditionalStateHistory": [
+        "正在检测 WebGPU",
+        "正在下载",
+        "正在初始化 WebGPU",
+        "已加载",
+        "已加载 · 1.95 s"
+      ],
+      "conditionalStateHistory": [],
+      "requested": "unconditional · label=不送入网络 · steps=10 · seed=20261117",
+      "loadedModel": "unconditional · 7.58 MiB",
+      "loadTime": "1947.1 ms（fetch + WebGPU init） · 复用缓存",
+      "runKind": "warm-run（复用已编译 session）",
+      "firstRunTime": "775.5 ms",
+      "warmRunTime": "93.0 ms",
+      "generationTime": "93.0 ms（初始噪声 0.0 ms）",
+      "sampleTime": "93.0 ms",
+      "canvasTime": "0.3 ms",
+      "transitions": "9（10 个时间点）",
+      "providerStatus": "WebGPU EP 已启用 · CPU 辅助: Reshape",
+      "alignmentError": "—",
+      "canvasGenerated": "true",
+      "canvasSize": [
+        256,
+        256
+      ],
+      "canvasDescription": "模型：unconditional；label：未输入网络；DDIM 时间点：10；seed：20261117；运行类型：warm-run；像素范围 clamp 到 [-1,1]，最近邻放大到 256×256。",
+      "unconditionalState": "已加载 · 1.95 s",
+      "conditionalState": "尚未加载",
+      "errorVisible": false,
+      "tensor": {
+        "length": 1024,
+        "finite": true,
+        "min": -1,
+        "max": 1
+      },
+      "providerDetails": {
+        "modelKind": "unconditional",
+        "modelSha256": "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+        "cacheReused": true,
+        "loadMs": 1947.1000000014901,
+        "fetchElapsedMs": 290.80000000074506,
+        "sessionInitMs": 1649.9000000022352,
+        "runKind": "warm-run",
+        "generationMs": 93,
+        "initialNoiseMs": 0,
+        "samplingMs": 93,
+        "canvasDrawMs": 0.30000000074505806,
+        "inputNames": [
+          "x_t",
+          "timestep"
+        ],
+        "outputNames": [
+          "predicted_noise"
+        ],
+        "requested": {
+          "modelKind": "unconditional",
+          "label": null,
+          "steps": 10,
+          "seed": 20261117,
+          "alignmentMode": false
+        },
+        "providerEvidence": {
+          "requestedExecutionProviders": [
+            {
+              "name": "webgpu",
+              "preferredLayout": "NCHW",
+              "forceCpuNodeNames": [],
+              "validationMode": "basic"
+            }
+          ],
+          "sessionReportedProviders": null,
+          "webgpuDeviceCreated": true,
+          "webgpuAdapterAvailable": true,
+          "adapterInfo": {
+            "vendor": "nvidia",
+            "architecture": "blackwell"
+          },
+          "cpuOrWasmExecutionProviderRequested": false,
+          "forceCpuNodeNames": [],
+          "otherExecutionProvidersRequested": false,
+          "cpuAssistedNodeTypes": [
+            "Reshape"
+          ],
+          "allNodesAssignedToWebGpu": false,
+          "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+          "verified": true
+        }
+      }
+    },
+    "conditionalAlignment": {
+      "status": "完成：10 个时间点、9 次 transition，first-run 耗时 170.8 ms；Canvas 绘制 0.4 ms。",
+      "statusState": "success",
+      "progressValue": 100,
+      "progressText": "100% · 9/9 · 111→0",
+      "progressHistory": [
+        "0% · 0/9",
+        "11% · 1/9 · 999→888",
+        "22% · 2/9 · 888→777",
+        "33% · 3/9 · 777→666",
+        "44% · 4/9 · 666→555",
+        "56% · 5/9 · 555→444",
+        "67% · 6/9 · 444→333",
+        "78% · 7/9 · 333→222",
+        "89% · 8/9 · 222→111",
+        "100% · 9/9 · 111→0"
+      ],
+      "unconditionalStateHistory": [
+        "正在检测 WebGPU",
+        "正在下载",
+        "正在初始化 WebGPU",
+        "已加载",
+        "已加载 · 1.95 s"
+      ],
+      "conditionalStateHistory": [
+        "正在检测 WebGPU",
+        "正在下载",
+        "正在初始化 WebGPU",
+        "已加载",
+        "已加载 · 0.36 s"
+      ],
+      "requested": "conditional · label=7 · steps=10 · seed=20261117",
+      "loadedModel": "conditional · 7.62 MiB",
+      "loadTime": "356.0 ms（fetch + WebGPU init）",
+      "runKind": "first-run（含首次推理/shader 编译）",
+      "firstRunTime": "170.8 ms",
+      "warmRunTime": "—",
+      "generationTime": "170.8 ms（初始噪声 0.0 ms）",
+      "sampleTime": "170.8 ms",
+      "canvasTime": "0.4 ms",
+      "transitions": "9（10 个时间点）",
+      "providerStatus": "WebGPU EP 已启用 · CPU 辅助: Reshape",
+      "alignmentError": "max|Δ| = 6.9141e-6",
+      "canvasGenerated": "true",
+      "canvasSize": [
+        256,
+        256
+      ],
+      "canvasDescription": "模型：conditional；label：7；DDIM 时间点：10；seed：20261117；运行类型：first-run；像素范围 clamp 到 [-1,1]，最近邻放大到 256×256。",
+      "unconditionalState": "已加载 · 1.95 s",
+      "conditionalState": "已加载 · 0.36 s",
+      "errorVisible": false,
+      "tensor": {
+        "length": 1024,
+        "finite": true,
+        "min": -1,
+        "max": 1
+      },
+      "providerDetails": {
+        "modelKind": "conditional",
+        "modelSha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+        "cacheReused": false,
+        "loadMs": 356,
+        "fetchElapsedMs": 285,
+        "sessionInitMs": 65.10000000149012,
+        "runKind": "first-run",
+        "generationMs": 170.80000000074506,
+        "initialNoiseMs": 0,
+        "samplingMs": 170.80000000074506,
+        "canvasDrawMs": 0.4000000022351742,
+        "inputNames": [
+          "x_t",
+          "timestep",
+          "class_label"
+        ],
+        "outputNames": [
+          "predicted_noise"
+        ],
+        "requested": {
+          "modelKind": "conditional",
+          "label": 7,
+          "steps": 10,
+          "seed": 20261117,
+          "alignmentMode": true
+        },
+        "providerEvidence": {
+          "requestedExecutionProviders": [
+            {
+              "name": "webgpu",
+              "preferredLayout": "NCHW",
+              "forceCpuNodeNames": [],
+              "validationMode": "basic"
+            }
+          ],
+          "sessionReportedProviders": null,
+          "webgpuDeviceCreated": true,
+          "webgpuAdapterAvailable": true,
+          "adapterInfo": {
+            "vendor": "nvidia",
+            "architecture": "blackwell"
+          },
+          "cpuOrWasmExecutionProviderRequested": false,
+          "forceCpuNodeNames": [],
+          "otherExecutionProvidersRequested": false,
+          "cpuAssistedNodeTypes": [
+            "Reshape"
+          ],
+          "allNodesAssignedToWebGpu": false,
+          "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+          "verified": true
+        }
+      }
+    },
+    "noWebGpu": {
+      "status": "navigator.gpu is unavailable",
+      "statusState": "error",
+      "error": "navigator.gpu is unavailable\nThis browser does not expose navigator.gpu, so WebGPU generation is not available in this browser.\n错误码：navigator-gpu-unavailable\n处理建议：Use a current Chrome or Edge build with WebGPU enabled, or check the WebGPU browser status and GPU driver settings.",
+      "generateDisabled": true,
+      "canvasGenerated": "false",
+      "canvasDescription": "尚未生成图片。Canvas 只显示真实模型输出，不使用随机占位图。",
+      "providerStatus": "WebGPU 不可用",
+      "unconditionalState": "尚未加载",
+      "conditionalState": "尚未加载"
+    }
+  },
+  "console": [
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[error] \u001b[0;93m2026-12-19 20:53:21.099400 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
+    "[error] \u001b[0;93m2026-12-19 20:53:21.100999 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[error] \u001b[0;93m2026-12-19 20:53:22.810100 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
+    "[error] \u001b[0;93m2026-12-19 20:53:22.810500 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
+  ],
+  "pageErrors": [],
+  "requestFailures": []
+}

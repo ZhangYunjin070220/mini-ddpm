@@ -1,0 +1,39 @@
+{
+  "created_at_utc": "2026-11-04T10:16:27.398396+00:00",
+  "checkpoint": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\conditional_cpu_b32_8ep\\checkpoints\\best.pt",
+  "seed": 123,
+  "steps": 5,
+  "method": "ddim",
+  "eta": 0.0,
+  "batch_size": 4,
+  "grid_size": 2,
+  "schedule_timesteps": [
+    999,
+    749,
+    500,
+    250,
+    0
+  ],
+  "sampling_transitions": 4,
+  "elapsed_seconds": 0.06942590000107884,
+  "device": "cpu",
+  "stochastic": true,
+  "label": "CONDITIONAL CLI TEST",
+  "checkpoint_seed": 2026,
+  "conditional": true,
+  "class_labels": [
+    0,
+    1
+  ],
+  "torch_version": "2.11.0+cu128",
+  "sample_statistics": {
+    "min": -1.0,
+    "max": 1.0,
+    "mean": -0.6162058115005493,
+    "std": 0.5228168964385986,
+    "near_black_fraction": 0.52392578125,
+    "near_white_fraction": 0.006103515625,
+    "minimum_pairwise_mse": 0.12038058787584305,
+    "mean_pairwise_mse": 0.23877698183059692
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiment": "CPU short-training calibration",
+  "created_on": "2026-11-03",
+  "selected_configuration": {
+    "name": "cpu_b32_full_16ep",
+    "model": "UNet",
+    "trainable_parameters": 1969601,
+    "dataset": "MNIST train",
+    "epochs": 16,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "seed": 2026,
+    "num_workers": 0,
+    "device": "cpu",
+    "checkpoint_every_optimizer_steps": 500,
+    "log_every_optimizer_steps": 50,
+    "preview_every_optimizer_steps": 1000,
+    "preview_grid": 4,
+    "preview_sampling_steps": 50,
+    "preview_seed": 123,
+    "command": [
+      ".venv\\Scripts\\python.exe",
+      "-m",
+      "src.train",
+      "--epochs",
+      "16",
+      "--batch-size",
+      "32",
+      "--learning-rate",
+      "0.0002",
+      "--seed",
+      "2026",
+      "--save-dir",
+      "artifacts/formal_cpu_b32_16ep",
+      "--checkpoint-every",
+      "500",
+      "--log-every",
+      "50",
+      "--preview-every",
+      "1000",
+      "--preview-grid",
+      "4",
+      "--preview-steps",
+      "50",
+      "--preview-seed",
+      "123",
+      "--num-workers",
+      "0",
+      "--device",
+      "cpu"
+    ],
+    "estimated_full_training_hours": {
+      "measured_throughput_estimate": 1.4009,
+      "planning_margin_range": [
+        1.4,
+        1.7
+      ]
+    }
+  },
+  "calibration_a": {
+    "name": "b32_10k_8ep",
+    "dataset_limit": 10000,
+    "epochs": 8,
+    "actual_optimizer_steps": 2504,
+    "elapsed_seconds": 420.279,
+    "elapsed_minutes": 7.005,
+    "first_logged_loss_step_50": 0.350021,
+    "epoch_1_final_loss": 0.051534,
+    "final_logged_loss_step_2504": 0.026708,
+    "first_10_logged_loss_mean": 0.077446,
+    "last_10_logged_loss_mean": 0.024819,
+    "mean_logged_batch_seconds": 0.145595,
+    "observed_process_working_set_mb": [
+      886.3,
+      942.2,
+      984.4
+    ],
+    "fixed_seed_sample_seconds": [
+      1.0516788999993878,
+      1.1905019999991732,
+      1.19732010000007,
+      1.16765079999823,
+      1.1458,
+      1.1886,
+      1.2148,
+      1.1656,
+      1.1462,
+      1.1944,
+      1.141
+    ],
+    "validation": {
+      "dataset": "MNIST test",
+      "samples": 1024,
+      "seed": 31415,
+      "batch_size": 128,
+      "records": [
+        {
+          "global_step": 250,
+          "validation_mse": 0.043133
+        },
+        {
+          "global_step": 500,
+          "validation_mse": 0.034424
+        },
+        {
+          "global_step": 1000,
+          "validation_mse": 0.029029
+        },
+        {
+          "global_step": 1500,
+          "validation_mse": 0.026969
+        },
+        {
+          "global_step": 2000,
+          "validation_mse": 0.024613
+        },
+        {
+          "global_step": 2504,
+          "validation_mse": 0.023197
+        }
+      ]
+    },
+    "logs": {
+      "metrics_csv": "artifacts/calibration/b32_10k/logs/train_metrics.csv",
+      "loss_curve": "artifacts/calibration/b32_10k/logs/loss_curve.png",
+      "train_config": "artifacts/calibration/b32_10k/logs/train_config.json",
+      "preview_metrics": "artifacts/calibration/b32_10k/logs/preview_metrics.jsonl",
+      "validation_loss": "artifacts/calibration/b32_10k/logs/validation_loss.json"
+    },
+    "samples": {
+      "early_step_250": "artifacts/calibration/b32_10k/samples/previews/preview_step_000250.png",
+      "middle_step_1000": "artifacts/calibration/b32_10k/samples/previews/preview_step_001000.png",
+      "late_step_2504": "artifacts/calibration/b32_10k/samples/previews/preview_step_002504.png"
+    },
+    "checkpoints": {
+      "early_step_250": "artifacts/calibration/b32_10k/checkpoints/step_000250.pt",
+      "late_step_2504": "artifacts/calibration/b32_10k/checkpoints/step_002504.pt",
+      "latest": "artifacts/calibration/b32_10k/checkpoints/latest.pt",
+      "best": "artifacts/calibration/b32_10k/checkpoints/best.pt"
+    },
+    "sample_observation": "Step 250 previews were sparse and fragmented. By step 500 several digit outlines were visible. At step 2504 the 4x4 fixed-seed grid contained multiple recognizable but imperfect digits.",
+    "overfitting_evidence": "Validation MSE decreased monotonically from 0.043133 at step 250 to 0.023197 at step 2504. No validation-loss upturn was observed on the calibrated subset."
+  },
+  "batch_comparison": {
+    "dataset_limit": 10000,
+    "epochs": 1,
+    "seed": 2026,
+    "batch_32": {
+      "actual_optimizer_steps": 313,
+      "epoch_elapsed_seconds": 47.9254,
+      "loss_at_epoch_end": 0.051534,
+      "observed_process_working_set_mb_max_recorded": 984.4
+    },
+    "batch_64": {
+      "actual_optimizer_steps": 157,
+      "elapsed_seconds": 49.77,
+      "loss_at_epoch_end": 0.067808,
+      "observed_process_working_set_mb": 1126.9,
+      "logs": "artifacts/calibration/b64_10k_1ep/logs/"
+    },
+    "decision": "Keep batch size 32. Its elapsed time was comparable to batch 64, it used less recorded memory, and it provided twice as many optimizer updates for the same one-epoch data exposure."
+  },
+  "full_training_projection": {
+    "full_training_samples_per_epoch": 60000,
+    "calibration_samples_presented": 80000,
+    "calibration_elapsed_seconds": 420.279,
+    "throughput_samples_per_second": 190.35,
+    "selected_epochs": 16,
+    "estimated_hours": 1.4009,
+    "assumption": "Projection uses end-to-end calibration throughput including fixed-seed previews and checkpoint writes. It is an estimate, not a completed full-training measurement."
+  },
+  "quality_claim": "No final generation quality is claimed. The samples are from a calibration run on a 10000-image subset."
+}

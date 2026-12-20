@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-20T12:52:44.159Z",
+  "site_url": "http://127.0.0.1:52822/mini-ddpm/",
+  "production_base": "/mini-ddpm/",
+  "browser": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "cdp_version": "Chrome/158.0.8127.36"
+  },
+  "direct_http_checks": {
+    "<root>": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "content_length": 7482
+    },
+    ".nojekyll": {
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "content_length": 1
+    },
+    "models/unconditional.onnx": {
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "content_length": 7948186
+    },
+    "models/conditional.onnx": {
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "content_length": 7984916
+    },
+    "models/model_metadata.json": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_length": 14101
+    },
+    "models/schedule.json": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_length": 29101
+    },
+    "ort/ort-wasm-simd-threaded.asyncify.mjs": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "content_length": 53457
+    },
+    "ort/ort-wasm-simd-threaded.asyncify.wasm": {
+      "status": 200,
+      "content_type": "application/wasm",
+      "content_length": 28747738
+    },
+    "fixtures/manifest.json": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "content_length": 26044
+    },
+    "fixtures/alignment_initial_noise.bin": {
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "content_length": 4096
+    },
+    "fixtures/unconditional_alignment.bin": {
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "content_length": 20480
+    },
+    "fixtures/conditional_label7_alignment.bin": {
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "content_length": 20480
+    }
+  },
+  "generated": {
+    "unconditional": {
+      "requested": {
+        "modelKind": "unconditional",
+        "label": null,
+        "steps": 10,
+        "seed": 20261117,
+        "alignmentMode": false
+      },
+      "generationMs": 418.6000000014901,
+      "samplingMs": 418,
+      "provider": {
+        "requestedExecutionProviders": [
+          {
+            "name": "webgpu",
+            "preferredLayout": "NCHW",
+            "forceCpuNodeNames": [],
+            "validationMode": "basic"
+          }
+        ],
+        "sessionReportedProviders": null,
+        "webgpuDeviceCreated": true,
+        "webgpuAdapterAvailable": true,
+        "adapterInfo": {
+          "vendor": "nvidia",
+          "architecture": "blackwell"
+        },
+        "cpuOrWasmExecutionProviderRequested": false,
+        "forceCpuNodeNames": [],
+        "otherExecutionProvidersRequested": false,
+        "cpuAssistedNodeTypes": [
+          "Reshape"
+        ],
+        "allNodesAssignedToWebGpu": false,
+        "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+        "verified": true
+      },
+      "finite": true,
+      "status": "完成：10 个时间点、9 次 transition，first-run 耗时 418.6 ms；Canvas 绘制 0.8 ms。"
+    },
+    "conditional": {
+      "requested": {
+        "modelKind": "conditional",
+        "label": 7,
+        "steps": 10,
+        "seed": 20261117,
+        "alignmentMode": true
+      },
+      "generationMs": 107.5,
+      "samplingMs": 107.5,
+      "provider": {
+        "requestedExecutionProviders": [
+          {
+            "name": "webgpu",
+            "preferredLayout": "NCHW",
+            "forceCpuNodeNames": [],
+            "validationMode": "basic"
+          }
+        ],
+        "sessionReportedProviders": null,
+        "webgpuDeviceCreated": true,
+        "webgpuAdapterAvailable": true,
+        "adapterInfo": {
+          "vendor": "nvidia",
+          "architecture": "blackwell"
+        },
+        "cpuOrWasmExecutionProviderRequested": false,
+        "forceCpuNodeNames": [],
+        "otherExecutionProvidersRequested": false,
+        "cpuAssistedNodeTypes": [
+          "Reshape"
+        ],
+        "allNodesAssignedToWebGpu": false,
+        "verificationScope": "WebGPU execution provider is active. Shape/metadata nodes listed in cpuAssistedNodeTypes may be delegated internally by ONNX Runtime.",
+        "verified": true
+      },
+      "finite": true,
+      "alignmentError": "max|Δ| = 6.9141e-6",
+      "status": "完成：10 个时间点、9 次 transition，first-run 耗时 107.5 ms；Canvas 绘制 0.4 ms。"
+    }
+  },
+  "network": {
+    "response_count": 13,
+    "failed_load_count": 0,
+    "page_error_count": 0,
+    "all_same_origin_and_prefix": true,
+    "all_status_success": true,
+    "mime_checks": {
+      "javascript": true,
+      "css": true,
+      "json": true,
+      "wasm": true,
+      "onnx": true
+    },
+    "required_requests_present": {
+      "models/model_metadata.json": true,
+      "models/unconditional.onnx": true,
+      "models/conditional.onnx": true,
+      "models/schedule.json": true,
+      "ort/ort-wasm-simd-threaded.asyncify.mjs": true,
+      "ort/ort-wasm-simd-threaded.asyncify.wasm": true,
+      "fixtures/manifest.json": true,
+      "fixtures/alignment_initial_noise.bin": true,
+      "fixtures/conditional_label7_alignment.bin": true
+    },
+    "responses": [
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/",
+        "status": 200,
+        "mime_type": "text/html",
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-length": "7482",
+          "content-type": "text/html; charset=utf-8",
+          "date": "Sun, 20 Dec 2026 12:52:41 GMT",
+          "keep-alive": "timeout=5"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/assets/index-_4f8ryA-.css",
+        "status": 200,
+        "mime_type": "text/css",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "5684",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:41 GMT",
+          "content-type": "text/css; charset=utf-8",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/assets/index-BnmKVfTm.js",
+        "status": 200,
+        "mime_type": "text/javascript",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "106928",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:41 GMT",
+          "content-type": "text/javascript; charset=utf-8",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/models/model_metadata.json",
+        "status": 200,
+        "mime_type": "application/json",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "14101",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:43 GMT",
+          "content-type": "application/json; charset=utf-8",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/models/unconditional.onnx",
+        "status": 200,
+        "mime_type": "application/octet-stream",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "7948186",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:42 GMT",
+          "content-type": "application/octet-stream",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/ort/ort-wasm-simd-threaded.asyncify.mjs",
+        "status": 200,
+        "mime_type": "text/javascript",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "53457",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:42 GMT",
+          "content-type": "text/javascript; charset=utf-8",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/ort/ort-wasm-simd-threaded.asyncify.wasm",
+        "status": 200,
+        "mime_type": "application/wasm",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "28747738",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:42 GMT",
+          "content-type": "application/wasm",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/models/schedule.json",
+        "status": 200,
+        "mime_type": "application/json",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "29101",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:43 GMT",
+          "content-type": "application/json; charset=utf-8",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/models/conditional.onnx",
+        "status": 200,
+        "mime_type": "application/octet-stream",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "7984916",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:43 GMT",
+          "content-type": "application/octet-stream",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/fixtures/manifest.json",
+        "status": 200,
+        "mime_type": "application/json",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "26044",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:43 GMT",
+          "content-type": "application/json; charset=utf-8",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/fixtures/alignment_initial_noise.bin",
+        "status": 200,
+        "mime_type": "application/octet-stream",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "4096",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:43 GMT",
+          "content-type": "application/octet-stream",
+          "connection": "keep-alive"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:52822/mini-ddpm/fixtures/conditional_label7_alignment.bin",
+        "status": 200,
+        "mime_type": "application/octet-stream",
+        "headers": {
+          "cache-control": "no-store",
+          "content-length": "20480",
+          "keep-alive": "timeout=5",
+          "date": "Sun, 20 Dec 2026 12:52:43 GMT",
+          "content-type": "application/octet-stream",
+          "connection": "keep-alive"
+        }
+      }
+    ]
+  },
+  "screenshot": "artifacts/debug/pages_deploy/site_conditional_generated.png",
+  "verification_passed": true
+}

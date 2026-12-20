@@ -1,0 +1,7 @@
+torch
+torchvision
+matplotlib
+pytest
+reportlab
+onnx==1.24.0
+onnxruntime==1.31.1

@@ -1,0 +1,92 @@
+{
+  "experiment": "mini-ddpm-mnist",
+  "created_at_utc": "2026-11-03T12:19:26.426054+00:00",
+  "command_line": [
+    "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\src\\train.py",
+    "--epochs",
+    "16",
+    "--batch-size",
+    "32",
+    "--learning-rate",
+    "0.0002",
+    "--seed",
+    "2026",
+    "--save-dir",
+    "artifacts/formal_cpu_b32_16ep",
+    "--checkpoint-every",
+    "500",
+    "--log-every",
+    "50",
+    "--preview-every",
+    "1000",
+    "--preview-grid",
+    "4",
+    "--preview-steps",
+    "50",
+    "--preview-seed",
+    "123",
+    "--num-workers",
+    "0",
+    "--device",
+    "cpu"
+  ],
+  "seed": 2026,
+  "device": "cpu",
+  "datasets": 60000,
+  "data": {
+    "name": "MNIST",
+    "split": "train",
+    "data_dir": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\data",
+    "data_limit": null,
+    "image_shape": [
+      1,
+      32,
+      32
+    ],
+    "normalization": "[-1, 1], zero-padded from 28x28 to 32x32"
+  },
+  "training": {
+    "epochs": 16,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "loss": "MSE(predicted_noise, sampled_noise)",
+    "checkpoint_every_optimizer_steps": 500,
+    "log_every_optimizer_steps": 50,
+    "preview_every_optimizer_steps": 1000,
+    "preview_grid": 4,
+    "preview_sampling_steps": 50,
+    "preview_seed": 123,
+    "num_workers": 0
+  },
+  "model": {
+    "name": "UNet",
+    "base_channels": 32,
+    "time_embedding_dim": 128,
+    "downsamples": 2,
+    "low_resolution_attention": true,
+    "trainable_parameters": 1969601,
+    "parameter_limit": 5000000
+  },
+  "diffusion": {
+    "schedule": "linear",
+    "num_timesteps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "torch_num_threads": 16,
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "git": {
+      "is_repository": true,
+      "root": "C:/Users/ZYJ/Documents/ChatGPT/DDPM",
+      "head": null,
+      "status": "## No commits yet on master\n?? .gitignore\n?? AGENTS.md\n?? README.md\n?? artifacts/\n?? experiments/\n?? report/\n?? requirements.txt\n?? src/\n?? tests/"
+    }
+  }
+}

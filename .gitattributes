@@ -1,0 +1,30 @@
+# Keep source and configuration line endings stable across Windows and Actions.
+*.py text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preserve binary artifacts without textual diff or EOL conversion.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.onnx binary
+*.wasm binary
+*.bin binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.safetensors binary
+*.npz binary
+*.npy binary
+*.zip binary

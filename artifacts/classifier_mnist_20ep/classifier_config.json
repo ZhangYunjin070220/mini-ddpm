@@ -1,0 +1,45 @@
+{
+  "experiment": "independent_mnist_classifier",
+  "created_at_utc": "2026-11-16T13:10:47.397283+00:00",
+  "seed": 2026,
+  "device": "cpu",
+  "data": {
+    "name": "MNIST",
+    "data_dir": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\data",
+    "train_size": 60000,
+    "test_size": 10000,
+    "preprocessing": "ToTensor, Normalize(0.5,0.5), zero-pad 28x28 to 32x32",
+    "input_shape": [
+      1,
+      32,
+      32
+    ],
+    "value_range": [
+      -1.0,
+      1.0
+    ],
+    "pretrained_weights": false
+  },
+  "model": {
+    "name": "MNISTClassifier",
+    "architecture": "Conv32-ReLU-Conv64-ReLU-Pool-Conv128-ReLU-Pool-GAP-Linear10",
+    "parameters": 94410,
+    "dropout": 0.1,
+    "class_count": 10
+  },
+  "training": {
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "loss": "cross_entropy",
+    "num_workers": 0
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "torch_version": "2.11.0+cu128",
+    "cpu_threads": 16
+  },
+  "initial_weights_sha256": "8702252e768a7c70763d957716085e97b2d4af7c502c78fcc798c5a0eb60991d"
+}
