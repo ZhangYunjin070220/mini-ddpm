@@ -1,0 +1,21 @@
+{
+  "dataset": "MNIST test",
+  "split_used_for_training": false,
+  "samples": 1024,
+  "batch_size": 128,
+  "seed": 31415,
+  "timestep_rule": "(index * 997) mod 1000",
+  "device": "cpu",
+  "records": [
+    {
+      "checkpoint": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\formal_cpu_b32_16ep\\checkpoints\\best.pt",
+      "global_step": 21700,
+      "validation_mse": 0.017719003197271377
+    },
+    {
+      "checkpoint": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\formal_cpu_b32_16ep\\checkpoints\\latest.pt",
+      "global_step": 30000,
+      "validation_mse": 0.017068756686057895
+    }
+  ]
+}

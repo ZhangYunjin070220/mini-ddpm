@@ -1,0 +1,77 @@
+{
+  "experiment": "class_conditional_mnist_ddpm",
+  "status": "completed",
+  "created_on": "2026-11-04",
+  "base_unconditional_checkpoint": "artifacts/formal_cpu_b32_16ep/checkpoints/best.pt",
+  "conditional_checkpoint": "artifacts/conditional_cpu_b32_8ep/checkpoints/best.pt",
+  "conditional_checkpoint_step": 7100,
+  "training": {
+    "dataset": "MNIST train",
+    "dataset_size": 60000,
+    "epochs": 8,
+    "optimizer_steps": 15000,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "optimizer": "AdamW",
+    "seed": 2026,
+    "device": "cpu",
+    "num_workers": 0,
+    "label_dropout": 0.1,
+    "initialized_from_unconditional": true,
+    "elapsed_seconds": 2108.222668599992,
+    "elapsed_minutes": 35.137
+  },
+  "loss": {
+    "first_logged": 0.027405256405472755,
+    "final_logged": 0.014476657845079899,
+    "best_logged": 0.007778939325362444,
+    "best_logged_step": 7100,
+    "last_100_mean": 0.01679769765585661
+  },
+  "parameters": {
+    "unconditional": 1969601,
+    "conditional": 1978625,
+    "increment": 9024,
+    "limit": 5000000,
+    "within_limit": true
+  },
+  "conditioning": {
+    "num_classes": 10,
+    "class_embedding_dim": 64,
+    "null_class_index": 10,
+    "injection": "class embedding is projected and added to the sinusoidal time embedding before the U-Net time MLP",
+    "classifier_free_guidance_implemented": false,
+    "label_dropout_ready_for_cfg": true
+  },
+  "sampling": {
+    "method": "DDIM",
+    "steps": 50,
+    "eta": 0.0,
+    "seed": 321,
+    "samples_per_class": 8,
+    "conditional_seconds": 3.7774713999970118,
+    "null_class_unconditional_seconds": 3.7964243999886094,
+    "conditional_vs_unconditional_mean_abs_difference": 0.12271387875080109,
+    "initial_noise_sha256": "f3d8c4da52cffb282a9abe011571c04ee6140cc05f7b79a78ecc1ed8a3cca017"
+  },
+  "artifacts": {
+    "conditional_grid": "artifacts/conditional_cpu_b32_8ep/conditional_samples_by_class.png",
+    "null_class_grid": "artifacts/conditional_cpu_b32_8ep/conditional_model_unlabeled.png",
+    "comparison_figure": "report/conditional_vs_unconditional.png",
+    "sample_metadata": "artifacts/conditional_cpu_b32_8ep/conditional_samples.json",
+    "training_metrics": "artifacts/conditional_cpu_b32_8ep/logs/train_metrics.csv",
+    "training_config": "artifacts/conditional_cpu_b32_8ep/logs/train_config.json",
+    "loss_curve": "artifacts/conditional_cpu_b32_8ep/logs/loss_curve.png",
+    "latest_checkpoint": "artifacts/conditional_cpu_b32_8ep/checkpoints/latest.pt",
+    "best_checkpoint": "artifacts/conditional_cpu_b32_8ep/checkpoints/best.pt"
+  },
+  "visual_observation": {
+    "classes_mostly_matching": [0, 1, 3, 4, 6, 7, 8, 9],
+    "classes_with_visible_mismatches": [2, 5],
+    "summary": "The requested class visibly controls the generated digit in most of the 80 samples. Classes 2 and 5 contain a few mismatched or malformed samples. The null-class path produces mixed unlabeled digits.",
+    "metrics_caveat": "No classifier accuracy or FID was computed; observations are visual only."
+  },
+  "old_unconditional_checkpoint_load_verified": true,
+  "original_ddpm_experiments_unchanged": true,
+  "recommended_for_final_report": true
+}

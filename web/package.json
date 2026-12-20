@@ -1,0 +1,25 @@
+{
+  "name": "mini-ddpm-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:pages": "node scripts/check-pages-build.mjs",
+    "copy-ort-assets": "node scripts/copy-ort-assets.mjs",
+    "predev": "node scripts/copy-ort-assets.mjs",
+    "prebuild": "node scripts/copy-ort-assets.mjs",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
+  }
+}

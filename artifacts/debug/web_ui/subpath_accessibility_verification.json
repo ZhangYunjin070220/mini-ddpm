@@ -1,0 +1,86 @@
+{
+  "requests": [
+    "http://127.0.0.1:4180/mini-ddpm/",
+    "http://127.0.0.1:4180/mini-ddpm/assets/index-Dublh5TJ.js",
+    "http://127.0.0.1:4180/mini-ddpm/assets/index-_4f8ryA-.css",
+    "http://127.0.0.1:4180/mini-ddpm/models/model_metadata.json",
+    "http://127.0.0.1:4180/mini-ddpm/models/unconditional.onnx",
+    "http://127.0.0.1:4180/mini-ddpm/ort/ort-wasm-simd-threaded.asyncify.mjs",
+    "http://127.0.0.1:4180/mini-ddpm/ort/ort-wasm-simd-threaded.asyncify.wasm",
+    "http://127.0.0.1:4180/mini-ddpm/models/schedule.json"
+  ],
+  "console": [
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[error] \u001b[0;93m2026-12-19 20:54:02.608399 [W:onnxruntime:, session_state.cc:1598 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.\u001b[m",
+    "[error] \u001b[0;93m2026-12-19 20:54:02.610700 [W:onnxruntime:, session_state.cc:1600 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.\u001b[m"
+  ],
+  "pageErrors": [],
+  "result": {
+    "accessibility": {
+      "labelsAssociated": true,
+      "statusLive": "polite",
+      "progressLiveInside": true,
+      "canvasRole": "img",
+      "canvasDescribedBy": "canvasDescription",
+      "generated": "false"
+    },
+    "tabOrder": [
+      {
+        "tag": "A",
+        "id": null,
+        "text": "跳到主要内容"
+      },
+      {
+        "tag": "SELECT",
+        "id": "modelKind",
+        "text": "无条件生成\n              类别条件生成（0–9"
+      },
+      {
+        "tag": "SELECT",
+        "id": "steps",
+        "text": "10（9 次 transition）\n           "
+      },
+      {
+        "tag": "INPUT",
+        "id": "seed",
+        "text": null
+      },
+      {
+        "tag": "INPUT",
+        "id": "alignmentMode",
+        "text": null
+      },
+      {
+        "tag": "BUTTON",
+        "id": "generateButton",
+        "text": "生成样本"
+      }
+    ],
+    "result": {
+      "status": "完成：10 个时间点、9 次 transition，first-run 耗时 852.8 ms；Canvas 绘制 0.8 ms。",
+      "requested": "unconditional · label=不送入网络 · steps=10 · seed=20261117",
+      "loadedModel": "unconditional · 7.58 MiB",
+      "loadTime": "946.7 ms（fetch + WebGPU init）",
+      "runKind": "first-run（含首次推理/shader 编译）",
+      "generationTime": "852.8 ms（初始噪声 0.7 ms）",
+      "sampleTime": "852.1 ms",
+      "canvasTime": "0.8 ms",
+      "transitions": "9（10 个时间点）",
+      "providerStatus": "WebGPU EP 已启用 · CPU 辅助: Reshape",
+      "canvasSize": [
+        256,
+        256
+      ],
+      "rawTensorLength": 1024
+    },
+    "origins": [
+      "http://127.0.0.1:4180"
+    ],
+    "allRequestsUnderSubpath": true,
+    "requestCount": 8,
+    "noExternalRequests": true
+  }
+}

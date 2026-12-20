@@ -1,0 +1,78 @@
+{
+  "experiment": "independent_mnist_classifier",
+  "status": "completed",
+  "created_on": "2026-11-16",
+  "purpose": "Independent classifier for later scoring of class-conditional generated samples",
+  "model": {
+    "name": "MNISTClassifier",
+    "architecture": "Conv32-ReLU-Conv64-ReLU-Pool-Conv128-ReLU-Pool-GAP-Dropout-Linear10",
+    "normalization": "GroupNorm",
+    "parameters": 94410,
+    "classes": 10,
+    "input_shape": [1, 32, 32],
+    "input_range": [-1.0, 1.0],
+    "pretrained_weights_loaded": false,
+    "diffusion_weights_reused": false
+  },
+  "training": {
+    "dataset": "MNIST train",
+    "training_samples": 60000,
+    "test_dataset": "MNIST test",
+    "test_samples": 10000,
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "loss": "cross_entropy",
+    "seed": 2026,
+    "device": "cpu",
+    "num_workers": 0,
+    "elapsed_seconds": 1009.0733894000296,
+    "elapsed_minutes": 16.8179,
+    "generated_samples_used_for_tuning": false
+  },
+  "test_metrics": {
+    "accuracy": 0.9825,
+    "loss": 0.0575207299053669,
+    "confusion_matrix_total": 10000,
+    "per_class_accuracy": [
+      0.9704081632653061,
+      0.9920704845814978,
+      0.9922480620155039,
+      0.9920792079207921,
+      0.9521384928716904,
+      0.9876681614349776,
+      0.9832985386221295,
+      0.9922178988326849,
+      0.9845995893223819,
+      0.9762140733399405
+    ]
+  },
+  "weight_hashes": {
+    "initial_weights_sha256": "8702252e768a7c70763d957716085e97b2d4af7c502c78fcc798c5a0eb60991d",
+    "final_weights_sha256": "4953ed1cfaf406eb0e54d772838d3435900c96f01bff5e20edbff0dd9ef4549d",
+    "checkpoint_file_sha256": "7dc79739a8bfdde066be8a563946cc66002432ebced5babefea3ba4d4b062cb9",
+    "post_reload_weights_sha256": "4953ed1cfaf406eb0e54d772838d3435900c96f01bff5e20edbff0dd9ef4549d",
+    "post_reload_checkpoint_file_sha256": "7dc79739a8bfdde066be8a563946cc66002432ebced5babefea3ba4d4b062cb9"
+  },
+  "artifacts": {
+    "checkpoint": "artifacts/classifier_mnist_20ep/mnist_classifier.pt",
+    "config": "artifacts/classifier_mnist_20ep/classifier_config.json",
+    "metrics": "artifacts/classifier_mnist_20ep/classifier_metrics.csv",
+    "summary": "artifacts/classifier_mnist_20ep/classifier_summary.json",
+    "confusion_matrix_csv": "artifacts/classifier_mnist_20ep/test_confusion_matrix.csv",
+    "confusion_matrix_png": "artifacts/classifier_mnist_20ep/test_confusion_matrix.png",
+    "training_curve": "artifacts/classifier_mnist_20ep/training_curve.png",
+    "weights_sha256_file": "artifacts/classifier_mnist_20ep/final_weights.sha256",
+    "checkpoint_sha256_file": "artifacts/classifier_mnist_20ep/checkpoint_file.sha256"
+  },
+  "baseline_5_epoch": {
+    "test_accuracy": 0.9553,
+    "artifact_directory": "artifacts/classifier_mnist_5ep_baseline"
+  },
+  "suitability": {
+    "suitable_for_relative_conditional_generation_evaluation": true,
+    "caveat": "The classifier has a 1.75% error rate on real MNIST test. Class 4 is weakest at about 95.21%; classifier errors must be reported alongside generated-sample accuracy."
+  }
+}

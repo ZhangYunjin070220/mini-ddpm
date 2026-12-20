@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-12-18T12:50:40.186128+00:00",
+  "opset": 17,
+  "export_backend": "torch.onnx legacy TorchScript tracer (dynamo=False)",
+  "graph_preparation": "ONNX Runtime ORT_ENABLE_BASIC constant folding",
+  "export_note": "U-Net equations and modules are unchanged. The wrapper only binds batch=1 inputs; input range checks are performed before export.",
+  "environment": {
+    "python_version": "3.11.9",
+    "torch_version": "2.11.0+cu128",
+    "onnx_version": "1.24.0",
+    "onnxruntime_version": "1.31.1"
+  },
+  "models": {
+    "unconditional": {
+      "kind": "unconditional",
+      "checkpoint_path": "artifacts/formal_cpu_b32_16ep/checkpoints/best.pt",
+      "checkpoint_sha256": "0d07af3fb32260efa8855a359843899285ac95365685fa6239134800f20cd25f",
+      "checkpoint_step": 21700,
+      "training_seed": 2026,
+      "onnx_file": "unconditional.onnx",
+      "onnx_path": "web/public/models/unconditional.onnx",
+      "onnx_sha256": "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+      "onnx_size_bytes": 7948186,
+      "opset": 17,
+      "constructor_args": {
+        "base_channels": 32,
+        "time_embedding_dim": 128,
+        "num_timesteps": 1000,
+        "num_classes": 0,
+        "class_embedding_dim": 64
+      },
+      "parameter_count": 1969601,
+      "inputs": [
+        {
+          "name": "x_t",
+          "shape": [
+            1,
+            1,
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "value_range": [
+            -1.0,
+            1.0
+          ],
+          "value_range_note": "Training clean images and final displayed samples use [-1,1]; intermediate reverse-process x_t is not clamped."
+        },
+        {
+          "name": "timestep",
+          "shape": [
+            1
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            999
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "predicted_noise",
+          "shape": [
+            1,
+            1,
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "value_range": {
+            "bounded": false,
+            "min": null,
+            "max": null
+          },
+          "value_range_note": "Unbounded float32 noise prediction; no clamp is applied by U-Net."
+        }
+      ],
+      "graph": {
+        "opset": 17,
+        "opset_imports": {
+          "ai.onnx": 17
+        },
+        "domains": [
+          "ai.onnx"
+        ],
+        "node_count": 302,
+        "initializer_count": 184,
+        "node_types": [
+          "Add",
+          "Cast",
+          "Concat",
+          "Conv",
+          "Cos",
+          "Gemm",
+          "InstanceNormalization",
+          "MatMul",
+          "Mul",
+          "Reshape",
+          "Resize",
+          "Sigmoid",
+          "Sin",
+          "Slice",
+          "Softmax",
+          "Split",
+          "Squeeze",
+          "Transpose",
+          "Unsqueeze"
+        ],
+        "groupnorm_representation": "InstanceNormalization",
+        "instance_normalization_nodes": 26,
+        "resize_nodes": 2,
+        "resize_mode": "nearest",
+        "attention_ops_present": [
+          "MatMul",
+          "Softmax",
+          "Transpose"
+        ],
+        "webgpu_allowlist_ok": true,
+        "self_contained": true,
+        "inputs": [
+          {
+            "name": "x_t",
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "timestep",
+            "shape": [
+              1
+            ],
+            "dtype": "int64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "predicted_noise",
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "deterministic_export": {
+        "runs": 2,
+        "sha256_runs": [
+          "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c",
+          "89ea977dc3d8fe7cbf2f4d2ca5b550546ac9042aac0378f7aff35e3c0ce93b9c"
+        ],
+        "identical": true,
+        "size_bytes": 7948186
+      },
+      "verification": {
+        "seed": 20261117,
+        "cases": [
+          {
+            "name": "t10",
+            "timestep": 10,
+            "class_label": null,
+            "mean_absolute_error": 2.502238203305751e-07,
+            "max_absolute_error": 1.430511474609375e-06,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t500",
+            "timestep": 500,
+            "class_label": null,
+            "mean_absolute_error": 1.3672979548573494e-07,
+            "max_absolute_error": 7.152557373046875e-07,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t999",
+            "timestep": 999,
+            "class_label": null,
+            "mean_absolute_error": 1.3732369552599266e-07,
+            "max_absolute_error": 7.152557373046875e-07,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          }
+        ],
+        "summary": {
+          "case_count": 3,
+          "max_case_mean_absolute_error": 2.502238203305751e-07,
+          "max_case_max_absolute_error": 1.430511474609375e-06,
+          "all_finite": true,
+          "all_repeats_equal": true
+        }
+      }
+    },
+    "conditional": {
+      "kind": "conditional",
+      "checkpoint_path": "artifacts/conditional_cpu_b32_8ep/checkpoints/best.pt",
+      "checkpoint_sha256": "720aae594f1b769170cd0081df65f98527ab38efdd3e7b6b4099b8c5ca420846",
+      "checkpoint_step": 7100,
+      "training_seed": 2026,
+      "onnx_file": "conditional.onnx",
+      "onnx_path": "web/public/models/conditional.onnx",
+      "onnx_sha256": "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+      "onnx_size_bytes": 7984916,
+      "opset": 17,
+      "constructor_args": {
+        "base_channels": 32,
+        "time_embedding_dim": 128,
+        "num_timesteps": 1000,
+        "num_classes": 10,
+        "class_embedding_dim": 64
+      },
+      "parameter_count": 1978625,
+      "inputs": [
+        {
+          "name": "x_t",
+          "shape": [
+            1,
+            1,
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "value_range": [
+            -1.0,
+            1.0
+          ],
+          "value_range_note": "Training clean images and final displayed samples use [-1,1]; intermediate reverse-process x_t is not clamped."
+        },
+        {
+          "name": "timestep",
+          "shape": [
+            1
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            999
+          ]
+        },
+        {
+          "name": "class_label",
+          "shape": [
+            1
+          ],
+          "dtype": "int64",
+          "value_range": [
+            0,
+            9
+          ],
+          "null_class_note": "Index 10 is an internal learned null class for label dropout; the browser contract exposes only 0-9."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "predicted_noise",
+          "shape": [
+            1,
+            1,
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "value_range": {
+            "bounded": false,
+            "min": null,
+            "max": null
+          },
+          "value_range_note": "Unbounded float32 noise prediction; no clamp is applied by U-Net."
+        }
+      ],
+      "graph": {
+        "opset": 17,
+        "opset_imports": {
+          "ai.onnx": 17
+        },
+        "domains": [
+          "ai.onnx"
+        ],
+        "node_count": 305,
+        "initializer_count": 187,
+        "node_types": [
+          "Add",
+          "Cast",
+          "Concat",
+          "Conv",
+          "Cos",
+          "Gather",
+          "Gemm",
+          "InstanceNormalization",
+          "MatMul",
+          "Mul",
+          "Reshape",
+          "Resize",
+          "Sigmoid",
+          "Sin",
+          "Slice",
+          "Softmax",
+          "Split",
+          "Squeeze",
+          "Transpose",
+          "Unsqueeze"
+        ],
+        "groupnorm_representation": "InstanceNormalization",
+        "instance_normalization_nodes": 26,
+        "resize_nodes": 2,
+        "resize_mode": "nearest",
+        "attention_ops_present": [
+          "MatMul",
+          "Softmax",
+          "Transpose"
+        ],
+        "webgpu_allowlist_ok": true,
+        "self_contained": true,
+        "inputs": [
+          {
+            "name": "x_t",
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "timestep",
+            "shape": [
+              1
+            ],
+            "dtype": "int64"
+          },
+          {
+            "name": "class_label",
+            "shape": [
+              1
+            ],
+            "dtype": "int64"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "predicted_noise",
+            "shape": [
+              1,
+              1,
+              32,
+              32
+            ],
+            "dtype": "float32"
+          }
+        ]
+      },
+      "deterministic_export": {
+        "runs": 2,
+        "sha256_runs": [
+          "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b",
+          "33751e36d17928b3cdb0a704b0dc356b640dd612927dde62e6538c054f60715b"
+        ],
+        "identical": true,
+        "size_bytes": 7984916
+      },
+      "verification": {
+        "seed": 20261117,
+        "cases": [
+          {
+            "name": "t10_label0",
+            "timestep": 10,
+            "class_label": 0,
+            "mean_absolute_error": 2.462293196003884e-07,
+            "max_absolute_error": 1.430511474609375e-06,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t10_label7",
+            "timestep": 10,
+            "class_label": 7,
+            "mean_absolute_error": 2.3629308998351917e-07,
+            "max_absolute_error": 1.430511474609375e-06,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t10_label9",
+            "timestep": 10,
+            "class_label": 9,
+            "mean_absolute_error": 2.3140819394029677e-07,
+            "max_absolute_error": 1.430511474609375e-06,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t500_label0",
+            "timestep": 500,
+            "class_label": 0,
+            "mean_absolute_error": 1.4579109119949862e-07,
+            "max_absolute_error": 1.1920928955078125e-06,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t500_label7",
+            "timestep": 500,
+            "class_label": 7,
+            "mean_absolute_error": 1.3795488484902307e-07,
+            "max_absolute_error": 9.5367431640625e-07,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t500_label9",
+            "timestep": 500,
+            "class_label": 9,
+            "mean_absolute_error": 1.4121178537607193e-07,
+            "max_absolute_error": 7.152557373046875e-07,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t999_label0",
+            "timestep": 999,
+            "class_label": 0,
+            "mean_absolute_error": 1.2318650988163427e-07,
+            "max_absolute_error": 7.152557373046875e-07,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t999_label7",
+            "timestep": 999,
+            "class_label": 7,
+            "mean_absolute_error": 1.4609577192459255e-07,
+            "max_absolute_error": 9.5367431640625e-07,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          },
+          {
+            "name": "t999_label9",
+            "timestep": 999,
+            "class_label": 9,
+            "mean_absolute_error": 1.4629313227487728e-07,
+            "max_absolute_error": 9.5367431640625e-07,
+            "pytorch_finite": true,
+            "onnx_finite": true,
+            "repeat_max_absolute_error": 0.0,
+            "finite": true
+          }
+        ],
+        "summary": {
+          "case_count": 9,
+          "max_case_mean_absolute_error": 2.462293196003884e-07,
+          "max_case_max_absolute_error": 1.430511474609375e-06,
+          "all_finite": true,
+          "all_repeats_equal": true
+        }
+      }
+    }
+  }
+}

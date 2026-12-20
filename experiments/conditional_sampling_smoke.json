@@ -1,0 +1,91 @@
+{
+  "experiment": "conditional_ddim_sampling_smoke",
+  "status": "completed",
+  "created_on": "2026-11-16",
+  "command": [
+    ".venv\\Scripts\\python.exe",
+    "-m",
+    "src.evaluate_conditional",
+    "--conditional-checkpoint",
+    "artifacts/conditional_cpu_b32_8ep/checkpoints/best.pt",
+    "--samples-per-class",
+    "2",
+    "--batch-size",
+    "20",
+    "--steps",
+    "10",
+    "--eta",
+    "0",
+    "--seed",
+    "321",
+    "--device",
+    "cpu",
+    "--cpu-threads",
+    "16",
+    "--output-dir",
+    "artifacts/conditional_eval_smoke"
+  ],
+  "checkpoint": {
+    "path": "artifacts/conditional_cpu_b32_8ep/checkpoints/best.pt",
+    "step": 7100,
+    "sha256_before": "720aae594f1b769170cd0081df65f98527ab38efdd3e7b6b4099b8c5ca420846",
+    "sha256_after": "720aae594f1b769170cd0081df65f98527ab38efdd3e7b6b4099b8c5ca420846",
+    "weights_sha256_before": "b40f2c8283ecb8600fad937c14f5403a5ea345354c5b5cabfb9fa9b01d304305",
+    "weights_sha256_after": "b40f2c8283ecb8600fad937c14f5403a5ea345354c5b5cabfb9fa9b01d304305",
+    "weights_unchanged": true
+  },
+  "model": {
+    "parameters": 1978625,
+    "all_parameters_require_grad": true,
+    "model_eval_mode": true,
+    "grad_enabled_during_sampling": false,
+    "parameters_updated": false
+  },
+  "sampling": {
+    "samples_per_class": 2,
+    "total_samples": 20,
+    "batch_size": 20,
+    "steps_in_this_run": [10],
+    "eta": 0.0,
+    "seed": 321,
+    "label_counts": {
+      "0": 2,
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 2,
+      "9": 2
+    },
+    "label_order": "0,1,2,3,4,5,6,7,8,9 repeated twice",
+    "initial_noise_sha256": "a8d203998f5145e780fac062a52c340bbfc472ee2c26afca8c890a91bfe5b172",
+    "sampling_seconds": 0.23939709999831393,
+    "transition_count": 9,
+    "timing_scope": "reverse DDIM loop only"
+  },
+  "artifacts": {
+    "raw_samples": "artifacts/conditional_eval_smoke/conditional_samples_steps_010.npz",
+    "raw_samples_sha256": "5ba9620b72e92c766aae705c4ad36a7f26cd78fe38d0542eb28859898c567065",
+    "first_batch_grid": "artifacts/conditional_eval_smoke/first_batch_steps_010_10x2.png",
+    "metadata": "artifacts/conditional_eval_smoke/conditional_evaluation.json"
+  },
+  "unfiltered": true,
+  "sample_order_preserved": true,
+  "estimated_full_run_1000_per_class": {
+    "basis": "linear extrapolation from the smoke per-sample-per-transition time; conservative because smoke used batch 20 while formal run defaults to batch 128",
+    "total_samples_per_step": 10000,
+    "per_step_seconds": {
+      "10": 119.70,
+      "20": 252.70,
+      "50": 651.69,
+      "200": 2646.67
+    },
+    "all_four_steps_seconds": 3670.76,
+    "all_four_steps_minutes": 61.18,
+    "planning_range_minutes": [65, 75]
+  },
+  "ready_for_formal_comparison": true
+}

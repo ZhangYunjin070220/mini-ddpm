@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.python311/
+.python-*.exe
+.python-install*.log
+
+# Datasets and downloaded data
+data/
+datasets/
+artifacts/data/
+
+# Model artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+artifacts/checkpoints/*
+!artifacts/checkpoints/.gitkeep
+artifacts/logs/*
+!artifacts/logs/.gitkeep
+
+# Intermediate samples; keep the final comparison results
+artifacts/samples/*
+!artifacts/samples/.gitkeep
+!artifacts/samples/final/
+!artifacts/samples/final/**
+artifacts/diagnostics/
+artifacts/calibration/
+
+# Temporary directories and images
+tmp/
+temp/
+*.tmp
+*.tmp.*
+
+# Tooling and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

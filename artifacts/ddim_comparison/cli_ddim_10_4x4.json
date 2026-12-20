@@ -1,0 +1,39 @@
+{
+  "created_at_utc": "2026-11-04T09:15:17.775621+00:00",
+  "checkpoint": "C:\\Users\\ZYJ\\Documents\\ChatGPT\\DDPM\\artifacts\\formal_cpu_b32_16ep\\checkpoints\\best.pt",
+  "seed": 123,
+  "steps": 10,
+  "method": "ddim",
+  "eta": 0.0,
+  "batch_size": 16,
+  "grid_size": 4,
+  "schedule_timesteps": [
+    999,
+    888,
+    777,
+    666,
+    555,
+    444,
+    333,
+    222,
+    111,
+    0
+  ],
+  "sampling_transitions": 9,
+  "elapsed_seconds": 0.1995669000025373,
+  "device": "cpu",
+  "stochastic": true,
+  "label": "DDIM CLI SMOKE TEST",
+  "checkpoint_seed": 2026,
+  "torch_version": "2.11.0+cu128",
+  "sample_statistics": {
+    "min": -1.0,
+    "max": 1.0,
+    "mean": -0.5326883792877197,
+    "std": 0.6140620112419128,
+    "near_black_fraction": 0.548583984375,
+    "near_white_fraction": 0.0335693359375,
+    "minimum_pairwise_mse": 0.1598231941461563,
+    "mean_pairwise_mse": 0.35736796259880066
+  }
+}

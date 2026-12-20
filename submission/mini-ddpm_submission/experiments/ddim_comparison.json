@@ -1,0 +1,72 @@
+{
+  "experiment": "ddim_accelerated_sampling_comparison",
+  "status": "completed",
+  "created_on": "2026-11-04",
+  "checkpoint": "artifacts/formal_cpu_b32_16ep/checkpoints/best.pt",
+  "checkpoint_step": 21700,
+  "seed": 123,
+  "shared_initial_noise_sha256": "9fca624277a752c9fa178a40c455d8b1a4d3e33cebd216684baa8b119ca55558",
+  "batch_size": 64,
+  "grid_size": [8, 8],
+  "device": "cpu",
+  "cpu_threads": 16,
+  "timing_scope": "reverse sampling loop only",
+  "results": {
+    "ddpm_1000": {
+      "method": "standard ancestral DDPM",
+      "seconds": 71.41178019999643,
+      "image": "artifacts/ddim_comparison/ddpm_1000.png"
+    },
+    "random_200": {
+      "method": "generalized random posterior",
+      "seconds": 15.057973600007244,
+      "image": "artifacts/ddim_comparison/random_200.png"
+    },
+    "random_50": {
+      "method": "generalized random posterior",
+      "seconds": 3.723916200004169,
+      "image": "artifacts/ddim_comparison/random_50.png"
+    },
+    "ddim_50": {
+      "method": "deterministic DDIM",
+      "eta": 0.0,
+      "seconds": 3.6644101999991108,
+      "image": "artifacts/ddim_comparison/ddim_50.png"
+    },
+    "ddim_20": {
+      "method": "deterministic DDIM",
+      "eta": 0.0,
+      "seconds": 1.4168993999919621,
+      "image": "artifacts/ddim_comparison/ddim_20.png"
+    },
+    "ddim_10": {
+      "method": "deterministic DDIM",
+      "eta": 0.0,
+      "seconds": 0.6578689000016311,
+      "image": "artifacts/ddim_comparison/ddim_10.png"
+    }
+  },
+  "reproducibility": {
+    "method": "DDIM",
+    "steps": 20,
+    "eta": 0.0,
+    "torch_equal": true,
+    "max_abs_difference": 0.0,
+    "mean_abs_difference": 0.0
+  },
+  "visual_observations": [
+    "All three DDIM grids retained recognizable digit-like forms without collapse.",
+    "DDIM 10, 20, and 50 shared the same initial noise and produced similar spatial layouts.",
+    "DDIM did not show a clear quality improvement over 1000-step DDPM.",
+    "DDIM 10-step samples were competitive but showed thicker, merged, or malformed strokes in some examples.",
+    "DDPM 50-step random samples were visually more varied but also had more incomplete or noisy strokes.",
+    "No FID or classifier-based quality metric was computed."
+  ],
+  "artifacts": {
+    "raw_comparison_json": "artifacts/ddim_comparison/comparison.json",
+    "combined_figure": "report/ddim_step_comparison.png",
+    "cli_smoke_image": "artifacts/ddim_comparison/cli_ddim_10_4x4.png"
+  },
+  "original_ddpm_experiment_unchanged": true,
+  "tests_passed": 41
+}
